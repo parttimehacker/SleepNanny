@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | 1.0 |
+| Document version | 1.1 |
 | Status | Proposed for product owner review |
 | Date | December 13, 2026 |
 | Product owner | Dave Wilson |
 | Repository | https://github.com/parttimehacker/SleepNanny |
-| Target platform | Apple iPhone (iOS) |
+| Target platform | Apple iPhone (iOS 26 or later) |
 | Development methodology | Conversation-Driven Software Development (CDSD) |
 
 ## 1. Background and problem statement
@@ -49,17 +49,21 @@ SleepNanny will become a trusted, unobtrusive companion that helps users honor t
 - **No medical claims:** SleepNanny is a behavioral support application, not a diagnostic or treatment tool.
 - **Incremental validation:** Test uncertain platform capabilities on physical devices before making product promises.
 
+- **Silence first:** Successful adherence should suppress unnecessary reminders.
+- **Testability by design:** Business rules must be testable without waiting for real time, changing actual battery charge or accessing personal sleep records.
+- **Cost-conscious development:** Manage AI expenditure as deliberately as software complexity.
+
 ## 6. Intended user experience
 
 ### 6.1 Initial configuration
 
-The user identifies an overnight parking location outside the bedroom, configures coaching preferences, grants only necessary permissions, and completes any required Apple Shortcuts or sleep integration setup. The parking location may be a conventional wired or wireless charging station. Charging is helpful but is not mandatory proof of parking.
+The user identifies an overnight parking location outside the bedroom, configures coaching preferences, grants only necessary permissions, and completes any required Apple Shortcuts or sleep integration setup. The parking location must be a conventional wired or wireless charging station outside the bedroom. Connection to power is required for overnight adherence, subject to authorized exceptions. Charging is not proof of physical location.
 
 ### 6.2 Evening lifecycle
 
 Apple's sleep lifecycle provides the intended timing context, subject to supported integration capabilities. SleepNanny issues a gentle reminder, a preparation reminder and an action-required reminder according to the user's coaching policy. The exact timing and persistence are configurable and must be feasible with the available lifecycle events.
 
-The user parks the phone and may explicitly confirm its placement. Available charging observations can supplement that confirmation. Pending reminders should stop when parking is sufficiently confirmed or the user overrides coaching. Routine audible coaching should end by the intended sleep period.
+The preferred experience is zero-interaction parking: connect the phone and walk away. Infer parking from available power evidence; manual confirmation is an optional fallback and does not waive the charging requirement. Successful parking is silent by default. Coaching persistence and message verbosity are independently configurable; diagnostic logging does not increase nighttime notification noise. Pending reminders should stop when parking is sufficiently confirmed or the user overrides coaching. Routine audible coaching should end by the intended sleep period.
 
 ### 6.3 Overnight lifecycle
 
@@ -104,13 +108,14 @@ Investigate notification actions, App Intents and Control Center controls as con
 
 - iPhone application with a minimal SwiftUI interface.
 - Apple sleep lifecycle integration using supported mechanisms, subject to feasibility.
-- Designated overnight parking location and manual parking confirmation.
-- Charging-state observations where available.
+- Designated overnight charging station, zero-interaction parking objective and optional manual confirmation.
+- Mandatory power connection during the planned overnight period, with evidence-aware charging-state observations where available.
 - Configurable coaching policy and local notifications.
 - Pause, delay, silence, skip and resume behavior.
 - Evidence-aware overnight adherence history.
 - Authorized HealthKit sleep statistics and morning/weekly summaries.
-- Local persistence, permission management and privacy controls.
+- Local persistence, permission management, privacy controls, settings and sanitized diagnostics.
+- Developer-only Test Bench with isolated simulation data and injectable time and device dependencies.
 - Physical-device validation and a personal field trial.
 
 ### Deferred until after version 1.0 is in actual use
@@ -130,7 +135,7 @@ SleepNanny will not replace Apple Health, maintain a duplicate sleep schedule, d
 
 ## 10. Preliminary architecture direction
 
-Use a local-first, event-driven architecture with deterministic domain rules and separable platform integrations. SwiftUI is the proposed presentation technology; SwiftData is a candidate for persistence, pending deployment target and architecture decisions.
+Use a local-first, event-driven architecture with deterministic domain rules and separable platform integrations. The approved baseline is a small native iOS 26 application using SwiftUI, SwiftData, native Apple frameworks and no backend or runtime AI. ARCHITECTURE.md governs technical detail; platform integrations remain subject to feasibility.
 
 - Presentation: tonight's status, override controls, history and settings.
 - Application coordination: lifecycle events, notification scheduling and reconciliation.
@@ -141,7 +146,7 @@ Candidate domain concepts include `SleepLifecycleEvent`, `SleepSession`, `Coachi
 
 Maintain separate sleep lifecycle and operational states. Preserve evidence source, timestamp and uncertainty. A manual confirmation is a user report; charging is an observation of power status, not independently verified location.
 
-Detailed architecture, deployment target, interfaces, data schemas and state transitions belong in subsequent documents and increments.
+SleepSession is the central evening-to-morning entity, beginning with Wind Down and ending with Wake Up when observed. Independent lifecycle, power, parking, override and coaching states cooperate through events. Missing boundaries remain incomplete rather than fabricated. Production and simulation share the same deterministic domain engine; external time and device dependencies are injectable. Simulation data is isolated. See DOMAIN-MODEL.md, ARCHITECTURE.md and TEST-STRATEGY.md.
 
 ## 11. Success criteria and product validation
 
@@ -172,23 +177,21 @@ Follow Conversation-Driven Software Development (CDSD). Product understanding em
 
 GitHub is the authoritative record of accepted project decisions and implementation. Conversation history supports collaboration but does not replace repository documentation. Each increment should define an objective, scope, architecture considerations, acceptance tests and validation evidence. Distinguish implemented behavior, automated test results, physical-device observations and unresolved limitations. Changes to approved scope require product owner review.
 
-## 13. Preliminary roadmap
+Manage AI expenditure as deliberately as software complexity. Codex must make the smallest sufficient change, use targeted risk-based validation, avoid unrelated investigations and stop at acceptance criteria. Broad regression is reserved for justified milestones and release validation. Obtain owner approval for substantial extra work. Follow AGENTS.md for concise completion reports and stop conditions.
 
-| Increment | Objective |
-|---|---|
-| 0 | Establish CDSD project foundation and documentation. |
-| 1 | Validate Apple sleep lifecycle integration and reminder timing. |
-| 2 | Validate charging observations and iOS background execution. |
-| 3 | Implement domain state machines and local persistence. |
-| 4 | Implement notification scheduling and coaching policy. |
-| 5 | Implement user overrides and notification reconciliation. |
-| 6 | Implement parking confirmation and adherence history. |
-| 7 | Integrate authorized HealthKit sleep measurements. |
-| 8 | Implement morning reflection and weekly trends. |
-| 9 | Integrate and validate the application on physical devices. |
-| 10 | Conduct personal field trial, resolve release blockers and prepare version 1.0. |
+## 13. Approved roadmap
 
-This roadmap is provisional. Feasibility results may reorder or reshape increments. Bluetooth remains outside the version 1.0 scope regardless of the feasibility results unless the product owner explicitly revises that decision.
+ROADMAP.md is authoritative for increment sequencing and gate acceptance criteria; it supersedes the preliminary v1.0 roadmap.
+
+| Phase | Increments | Decision gate |
+|---|---|---|
+| Technical feasibility | IP-00–IP-04 | G1 — Platform viability |
+| Core behavioral functionality | IP-05–IP-09 | G2 — Personal-use readiness |
+| Complete product experience | IP-10–IP-14 | G3 — Feature completeness |
+| Field validation and release | IP-15–IP-17 | G4 — Release readiness |
+| Release baseline | IP-18 | Requires G4 approval |
+
+The product owner decides pass, revise or hold/stop at each gate and separately authorizes every increment. Begin personal use when the core experience is ready. No Bluetooth implementation before v1.0 is in actual use.
 
 ## 14. Repository documentation
 
@@ -205,28 +208,52 @@ The public repository is `parttimehacker/SleepNanny`. The proposed documentation
 | `ROADMAP.md` | Increment definitions and acceptance criteria. |
 | `AGENTS.md` | Codex implementation and collaboration instructions. |
 | `PRIVACY.md` | Personal data handling and privacy commitments. |
+| `TEST-STRATEGY.md` | Budget-conscious testing and simulation. |
+| `LICENSE` | MIT license. |
 | `docs/decisions/` | Architectural decision records. |
 | `docs/research/`, `docs/increments/`, `docs/validation/` | Research, implementation plans and validation evidence. |
 
-Use synthetic data in public test fixtures. Never commit credentials, personal sleep records or identifying diagnostic logs. A license and contribution policy require separate product owner decisions.
+Use synthetic data in public test fixtures. Never commit credentials, personal sleep records or identifying diagnostic logs. The product owner has selected the MIT license and confirmed the repository license change.
 
 ## 15. Initial decisions and open questions
 
-### Established product owner decisions
+### Consolidated decision register
 
-- Build SleepNanny as an iPhone application focused on removing the phone from the bedroom.
-- Use the existing `parttimehacker/SleepNanny` repository.
-- Defer Bluetooth integration until version 1.0 is in actual use.
-- Do not duplicate Apple's sleep schedule.
-- Provide a user-controlled mechanism to silence or delay coaching.
+The following summarizes the accepted document baseline and subsequent owner agreements; detailed rules remain in the referenced product, domain, architecture, roadmap and agent documents.
 
-### Proposed baseline decisions for review
+| ID | Decision |
+|---|---|
+| ADR-001 | Physical separation first |
+| ADR-002 | Local-first architecture |
+| ADR-003 | Defer Bluetooth until v1.0 is in actual use |
+| ADR-004 | Apple owns the sleep schedule |
+| ADR-005 | User overrides take precedence |
+| ADR-006 | Unknown adherence is not failure |
+| ADR-007 | Charging is mandatory |
+| ADR-008 | Zero-interaction parking is a primary objective |
+| ADR-009 | Inject external time and device dependencies |
+| ADR-010 | Production and simulation share domain logic |
+| ADR-011 | Structured diagnostic events support reproduction |
+| ADR-012 | Isolate simulation data |
+| ADR-013 | Silence is the default for successful adherence |
+| ADR-014 | Coaching persistence and verbosity are independent |
+| ADR-015 | Separate developer simulation from production operation |
+| ADR-016 | SleepSession is the central domain entity |
+| ADR-017 | Independent cooperating state models |
+| ADR-018 | Event-driven logic rather than continuous polling |
+| ADR-019 | No backend or cloud infrastructure for v1.0 |
+| ADR-020 | Deterministic logic rather than runtime AI |
+| ADR-021 | Prefer native Apple frameworks |
+| ADR-022 | Introduce components incrementally |
+| ADR-023 | Minimum iOS 26 deployment target |
+| ADR-024 | Validate critical platform capabilities first |
+| ADR-025 | Begin personal use as soon as viable |
+| ADR-026 | Implement only the authorized increment |
+| ADR-027 | Context and validation effort proportional to scope and risk |
+| ADR-028 | Completion defined by approved acceptance criteria |
+| ADR-029 | Owner authorizes progression through increments and gates |
 
-- Adopt smartphone parking as the MVP identity and local-first deterministic architecture.
-- Treat unknown adherence as unknown, not failure.
-- Use independent lifecycle and override states and the proposed override modes.
-- Defer Screen Time, cloud services, runtime AI and other optional integrations.
-- Conduct a 14-night personal field trial before version 1.0 acceptance.
+The 14-night field trial remains proposed; exact coaching intervals, evidence freshness and diagnostic retention remain open.
 
 ### Open technical questions
 
@@ -236,14 +263,15 @@ Use synthetic data in public test fixtures. Never commit credentials, personal s
 4. What is the minimum honest parking evidence model for a software-only release?
 5. Can Apple's calculated Sleep Score be accessed through a documented public API? If not, which HealthKit metrics are appropriate substitutes for reflection without claiming equivalence?
 6. How do Focus, notification permissions and override expiry affect reminder delivery and cancellation?
-7. What minimum iOS version and device coverage should version 1.0 support?
+7. Which iOS 26 device and execution conditions can be supported reliably?
 
 ## 16. Next action
 
-Review and approve this project definition, commit it to the existing repository, then develop the initial product requirements and Increment 1 feasibility plan. Do not begin production implementation before the major platform uncertainties have been investigated and the relevant increment is approved.
+Review and approve this reconciliation together with README.md and PRIVACY.md. Complete the IP-00 review and prepare IP-01 instructions for separate owner authorization. Do not begin software implementation until authorized. No platform feasibility experiment is yet recorded as complete.
 
 ## Revision history
 
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-12-13 | Initial proposed project definition incorporating the product vision and product owner decisions on Bluetooth, repository, sleep schedule ownership and user overrides. |
+| 1.1 | 2026-12-13 | Reconcile mandatory charging, zero-interaction parking, silence, simulation, iOS 26, ADR-001–029, approved roadmap, MIT and CDSD cost governance. |

@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | 1.1 |
-| Status | Accepted in principle; budget-policy revision for owner review |
+| Document version | 1.2 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Product owner | Dave Wilson |
 | Repository | https://github.com/parttimehacker/SleepNanny |
-| Parent document | PROJECT.md v1.0 (accepted) |
+| Parent document | PROJECT.md v1.2 (companion appearance revision) |
 | Companion document | TEST-STRATEGY.md v1.1 |
 
 ## 1. Purpose and baseline
@@ -75,6 +75,8 @@ Present the previous night's observations, evidence coverage, exceptions, remind
 | PR-023 | Design for simulation and reproducible testing from first implementation increment. | Same production domain engine works with injectable time, lifecycle, power, notification, sleep and persistence services. |
 | PR-024 | Provide a developer-only Test Bench with isolated data. | No test controls or synthetic history in public production build. |
 | PR-025 | Expose integration failures and degraded operation. | Missing automations, denied permissions or observation gaps are explained without false success. |
+| PR-026 | Offer Professional (default) and Artistic presentation styles in normal Settings. | Selection persists locally; both styles offer identical actions, status meaning and behavior. |
+| PR-027 | Support accessible, adult-oriented presentation in both styles. | Respect Dynamic Type, VoiceOver, contrast, light/dark and Reduce Motion; optional visual humor is nonjudgmental and never obscures evidence or adds notifications. |
 
 ## 5. Sleep lifecycle integration
 

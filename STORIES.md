@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0 |
-| Status | Proposed for product owner review |
+| Version | 1.1 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Repository | https://github.com/parttimehacker/SleepNanny |
-| Baseline | PROJECT.md v1.0; PRODUCT.md v1.1; TEST-STRATEGY.md v1.1 |
+| Baseline | PROJECT.md v1.2; PRODUCT.md v1.2; TEST-STRATEGY.md v1.2; applicable companion appearance revisions |
 
 ## 1. Purpose
 
@@ -115,9 +115,11 @@ I open Settings. Apple sleep integration status and my designated charging locat
 
 In the public app, I can inspect integration readiness, view local diagnostics, explicitly export sanitized diagnostics and delete personal history with confirmation. Export must be reviewable and exclude health records, credentials and identifying details; no automatic upload or public repository publication. A development build additionally provides the Test Bench, virtual time, simulated lifecycle and power, synthetic sleep data, replay and simulation reset. Simulation cannot alter personal history or invoke real notifications/HealthKit writes; the test controls are excluded from the public build.
 
-**Acceptance:** Settings persist across launch. Changing verbosity alone does not change action-request cadence. Essential mode suppresses success messages; diagnostic mode adds log detail without notification noise. Overrides dominate all notification preferences. Production and simulation data remain isolated. Reset actions are distinct and require confirmation for personal history. No external administrator account or remote management is implied.
+I can also choose Professional or Artistic in Appearance settings. Professional is the default. Artistic may show an amusing illustration of a phone tucked into its own bed; the evidence and actions remain unchanged. I can switch styles without affecting coaching or history.
 
-**References:** PR-006, 012–015, 021–025; TS-009, 010, 029, 030, 032; ADR-013–015.
+**Acceptance:** Appearance persists across launch; both styles retain accessible controls and the same status meaning. Settings persist across launch. Changing verbosity alone does not change action-request cadence. Essential mode suppresses success messages; diagnostic mode adds log detail without notification noise. Overrides dominate all notification preferences. Production and simulation data remain isolated. Reset actions are distinct and require confirmation for personal history. No external administrator account or remote management is implied.
+
+**References:** PR-006, 012–015, 021–027; TS-009, 010, 029, 030, 032–034; ADR-013–015, 030–032.
 
 ## 3. Accepted decisions added since PRODUCT.md v1.1
 

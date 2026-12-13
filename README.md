@@ -15,6 +15,7 @@ Physical separation reduces the opportunity to check email, news or other distra
 - Provide configurable coaching, independent message verbosity, and delay, silence, skip and resume controls.
 - Summarize observed charging adherence and authorized HealthKit sleep measurements.
 - Provide local history, settings and privacy-conscious diagnostics.
+- Offer Professional (default) and Artistic presentation styles for adults who appreciate either understated design or a touch of clever visual humor.
 
 Charging does not prove physical location or continuous phone-free behavior. Missing observations remain unknown. SleepNanny is a behavioral support tool, not a medical device or treatment for insomnia.
 

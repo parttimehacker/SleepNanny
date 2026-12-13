@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0 |
-| Status | Proposed for product owner review |
+| Version | 1.1 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Repository | https://github.com/parttimehacker/SleepNanny |
-| Baseline | PROJECT.md v1.0; PRODUCT.md v1.1; TEST-STRATEGY.md v1.1; STORIES.md v1.0; DOMAIN-MODEL.md v1.0 (owner approved) |
+| Baseline | PROJECT.md v1.2; PRODUCT.md v1.2; TEST-STRATEGY.md v1.2; applicable companion appearance revisions |
 
 ## 1. Architecture objective
 
@@ -128,6 +128,10 @@ Use standard SwiftUI navigation and accessible native controls. Avoid a custom d
 | Test Bench | Development-only virtual time, synthetic events, replay and reset |
 
 Normal use requires no app opening at parking time. Unknown status is visibly different from observed disconnection. Do not report phone-free nights as verified when only electrical evidence exists. Use accessibility labels, Dynamic Type and standard interaction patterns. No extra nightly interaction solely for positive feedback.
+
+### 8.1 Shared presentation styles (ADR-030–032)
+
+Use one set of SwiftUI functional views, with a small presentation theme providing semantic colors, typography, symbols and optional decorative artwork. Persist the Professional (default) or Artistic selection locally, independent of coaching persistence and verbosity. Keep theme selection outside domain evaluation and notification scheduling. Use native system appearance by default; optional System/Light/Dark controls may be finalized at IP-11. Respect Dynamic Type, VoiceOver, contrast and Reduce Motion. Artistic humor is adult-oriented, subtle and decorative; it must not misrepresent charging or parking evidence. Avoid duplicate view hierarchies, unnecessary assets and third-party theme frameworks. Implement at IP-11, not during feasibility.
 
 ## 9. Simulation and diagnostic architecture
 

@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 1.1 |
-| Status | Accepted in principle; budget-policy revision for owner review |
+| Document version | 1.2 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Product owner | Dave Wilson |
 | Repository | https://github.com/parttimehacker/SleepNanny |
@@ -102,6 +102,10 @@ All scenarios use synthetic data unless explicitly identified as physical valida
 | TS-030 | Export and replay diagnostic scenario | Sanitized fixture reproduces expected state/effects without personal data. |
 | TS-031 | Missing wake event | Mark incomplete/estimated session boundary rather than actual wake claim. |
 | TS-032 | Override persisted across midnight and relaunch | Correct recovery condition; no premature or duplicate reminders. |
+| TS-033 | Switch presentation style and relaunch | Professional defaults; preference persists; both styles show equivalent status/actions without domain or notification changes. |
+| TS-034 | Targeted visual/accessibility inspection | Both styles preserve legibility, Dynamic Type, VoiceOver, contrast, light/dark and Reduce Motion; decorative humor does not obscure evidence. |
+
+These appearance checks apply at IP-11 and when related presentation changes warrant them. Do not duplicate behavioral regression suites for each style. Prefer targeted manual visual checks and a small preference test.
 
 Store versioned synthetic JSON fixtures under `docs/fixtures/` (or a test-resource directory agreed in architecture). Each fixture defines initial state, explicit time zone, ordered inputs, expected state/effects and linked requirement IDs. The exact schema is deferred until implementation. Include negative assertions, especially absence of reminders, duplicate sessions and unsupported parking claims.
 

@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 1.1 |
-| Status | Proposed for product owner review |
+| Document version | 1.2 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Product owner | Dave Wilson |
 | Repository | https://github.com/parttimehacker/SleepNanny |
@@ -25,6 +25,8 @@ Help people develop healthier nighttime smartphone habits by encouraging physica
 SleepNanny will become a trusted, unobtrusive companion that helps users honor their own commitments about nighttime smartphone use. It will provide timely reminders, evidence-aware adherence feedback and reflection on sleep outcomes without becoming another reason to interact with the phone.
 
 **Product tagline (proposed):** Put your phone to bed before you put yourself to bed.
+
+Adults are the primary intended audience. Artistic presentation may use clever, sophisticated visual humor that invites a smile without infantilizing users. Professional is the default. Both styles serve the same mission.
 
 ## 4. Product objectives
 
@@ -252,6 +254,9 @@ The following summarizes the accepted document baseline and subsequent owner agr
 | ADR-027 | Context and validation effort proportional to scope and risk |
 | ADR-028 | Completion defined by approved acceptance criteria |
 | ADR-029 | Owner authorizes progression through increments and gates |
+| ADR-030 | Adults are the primary intended audience (market assumption). |
+| ADR-031 | Artistic and Professional are independent user-selectable presentation styles; Professional defaults. |
+| ADR-032 | Both styles share functional views and domain behavior through lightweight theming. |
 
 The 14-night field trial remains proposed; exact coaching intervals, evidence freshness and diagnostic retention remain open.
 

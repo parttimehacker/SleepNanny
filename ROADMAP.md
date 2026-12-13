@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0 |
-| Status | Roadmap direction approved; detailed acceptance gates proposed for owner review |
+| Version | 1.1 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Repository | https://github.com/parttimehacker/SleepNanny |
-| Baseline | PROJECT.md v1.0; PRODUCT.md v1.1; TEST-STRATEGY.md v1.1; STORIES.md v1.0; DOMAIN-MODEL.md v1.0; ARCHITECTURE.md v1.0 (owner approved) |
+| Baseline | PROJECT.md v1.2; PRODUCT.md v1.2; TEST-STRATEGY.md v1.2; applicable companion appearance revisions |
 
 ## 1. Purpose
 
@@ -65,7 +65,7 @@ Pass when the actual iPhone and wireless pad support a usable end-to-end evening
 | Increment | Objective and bounded scope | Minimum acceptance evidence |
 |---|---|---|
 | IP-10 | Complete onboarding and integration readiness. | User can configure station and Apple automations, understand evidence limits, grant/deny permissions and recover from missing integration without duplicate schedule. EJ-0001; PR-025. |
-| IP-11 | Implement Settings and independent coaching persistence/message verbosity. | Essential default is silent on success; informative mode optional; diagnostic mode logs details without additional routine alerts; preferences persist. EJ-0008; ADR-013–015. |
+| IP-11 | Implement Settings, independent coaching persistence/message verbosity and Artistic/Professional appearance. | Essential default is silent on success; informative mode optional; diagnostic mode logs details without additional routine alerts; preferences persist; Professional defaults; both styles share views and behavior; targeted accessibility and appearance checks. EJ-0008; ADR-013–015, 030–032. |
 | IP-12 | Implement optional read-only HealthKit sleep outcomes (F4). | Authorized duration/stages aggregated without overlap double counting; denial/missing data leaves core usable; verify documented Sleep Score API or omit score/clearly label optional user report. TS-016; PR-018/019. |
 | IP-13 | Implement morning reflection, corrections and weekly trends. | Reports distinguish observed/inferred/unknown/excused, disclose denominators and never imply causation or continuous verification; TS-028; EJ-0006/0007. |
 | IP-14 | Implement quick-access override candidate and sanitized diagnostic export; finish developer-only Test Bench and public history deletion as needed. | Verify supported Control Center/App Intents behavior or seek owner approval for in-app fallback; export requires user action; production data isolated, deletion confirmed, release build excludes simulation. TS-029/030; PR-021/022/024. |
@@ -123,3 +123,5 @@ IP-00 is in progress; six foundational documents approved and uploaded according
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-12-13 | Initial roadmap: four phases, 19 increments, four owner-controlled decision gates and cost-conscious validation. |
+
+Appearance work is deferred to IP-11; IP-01–IP-04 use basic native controls and G1 has no visual-style acceptance requirement. IP-05–IP-09 prioritize functional UI. Both styles are included in G3 feature completeness and evaluated during field use. No new increment or gate is created.

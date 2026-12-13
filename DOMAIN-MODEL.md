@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0 |
-| Status | Proposed for product owner review |
+| Version | 1.1 |
+| Status | Appearance revision for owner review; prior baseline accepted |
 | Date | December 13, 2026 |
 | Repository | https://github.com/parttimehacker/SleepNanny |
-| Baseline | PROJECT.md v1.0; PRODUCT.md v1.1; TEST-STRATEGY.md v1.1; STORIES.md v1.0 (owner approved) |
+| Baseline | PROJECT.md v1.2; PRODUCT.md v1.2; TEST-STRATEGY.md v1.2; applicable companion appearance revisions |
 
 ## 1. Purpose and boundaries
 
@@ -31,7 +31,7 @@ The owner has approved the overnight SleepSession as the central entity. The det
 | AdherenceSummary | Derived evidence-aware outcome | sessionID, observedDeviations, coverage, outcome, exceptionIntervals |
 | SleepOutcome | Optional authorized sleep data | sessionID, source, interval, duration?, stageDurations?, score?, availability |
 | MorningReflection | Optional user assessment | reflectionID, sessionID, time, perceivedQuality?, notes? |
-| Preferences | Independent user settings | persistence, verbosity, morningNotification, weeklyNotification, stationRef |
+| Preferences | Independent user settings | persistence, verbosity, morningNotification, weeklyNotification, stationRef, presentationStyle |
 | IntegrationStatus | Readiness and observation limitations | service, status, lastSuccessfulEvent?, reason |
 | DomainEvent | Immutable input envelope | eventID, schemaVersion, source, occurredAt?, receivedAt, payload, environment |
 | DiagnosticEntry | Bounded local trace | eventRef, decisionCode, time, sanitized context |
@@ -88,6 +88,8 @@ An override persists across relaunch and midnight. Scope and expiry are explicit
 Coaching decisions are separate from notification service status. Decision outcomes: idle, eligible, suppressed(reason), requested(effectID), cancelled(effectID), failed(reason). Notification effects may be pending, submitted/accepted by OS, cancelled or failed; actual delivery or user receipt is unknown unless supported evidence exists. Stable effect IDs prevent duplicate requests. No generic 'delivered' assertion from scheduling success.
 
 Evaluate at lifecycle/power/override/preference changes, reminder eligibility events and reconciliation. Essential verbosity suppresses success messages. Informative permits optional acknowledgment only in eligible hours. Diagnostic adds detail locally, not notification volume. Persistence determines action-request cadence independently of verbosity. Morning and weekly summaries have independent switches. Routine coaching is bounded and ceases by intended bedtime; no routine audible overnight nagging. Respect OS notification restrictions and do not promise exact delivery.
+
+PresentationStyle is a locally persisted preference (`professional` default, `artistic`). It is presentation-only: changing it must not create a coaching event, alter a session, reevaluate notification eligibility or change adherence. Missing/invalid stored values fall back to Professional.
 
 ## 5. Decision engine and events
 

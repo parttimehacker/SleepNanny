@@ -1,6 +1,6 @@
 # SleepNanny — Codex Working Instructions
 
-Version 1.0 | 2026-12-13 | Repository: `parttimehacker/SleepNanny`
+Version 1.1 | 2026-12-13 | Repository: `parttimehacker/SleepNanny`
 
 ## 1. Authority and scope
 
@@ -45,6 +45,8 @@ Honor later approved decisions: mandatory charging supersedes optional charging 
 Inspect the relevant code and working-tree status. Preserve unrelated user changes. Make the smallest maintainable change sufficient for the current acceptance criteria. Introduce folders, services and abstractions only as needed. Follow existing conventions unless the owner approves a change.
 
 Each increment must have an ID, objective, relevant references, scope/out-of-scope, acceptance criteria, minimum validation, deliverables and stop conditions. Do not implement future increments, broaden the feature, refactor unrelated code or generate unnecessary documentation. Update only the relevant implementation/validation records.
+
+For ADR-030–032, defer presentation themes until IP-11; share functional SwiftUI views and use lightweight styling. Professional defaults; Artistic is adult-oriented and optionally witty. Never let theme selection change domain behavior or notifications. Use targeted appearance/accessibility validation; do not run duplicate regression suites.
 
 ## 5. Budget-conscious validation
 

@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		24B3B09135304484ADA3457B /* SleepNannyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */; };
+		4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E774AF080FDF4E8EB02F3E /* EventLog.swift */; };
+		607232C838169416A89B7F59 /* SimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED30715F9C117C6F964FC36 /* SimulationTests.swift */; };
+		BFC0C695B02C856527A849BD /* TestBench.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6278049D67553690ACC69110 /* TestBench.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		ED34D0BB9017CF7C68412F57 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8CA74F4A4FE9F05D3C8A7BE5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CCAA98756238C9F3B4448EA5;
+			remoteInfo = SleepNanny;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepNannyApp.swift; sourceTree = "<group>"; };
+		49E774AF080FDF4E8EB02F3E /* EventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLog.swift; sourceTree = "<group>"; };
+		4ED30715F9C117C6F964FC36 /* SimulationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationTests.swift; sourceTree = "<group>"; };
+		6278049D67553690ACC69110 /* TestBench.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestBench.swift; sourceTree = "<group>"; };
+		B017C4BF1C2FF6279497EBB1 /* SleepNannyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SleepNannyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B538E657029A3F6A926BA067 /* SleepNanny.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SleepNanny.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		27B03643AD79A02C1ABB7A61 /* Development */ = {
+			isa = PBXGroup;
+			children = (
+				6278049D67553690ACC69110 /* TestBench.swift */,
+			);
+			path = Development;
+			sourceTree = "<group>";
+		};
+		512BCAF511874DE727295BB8 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				49E774AF080FDF4E8EB02F3E /* EventLog.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		9A32DF565AFA70DE40FB5CD8 /* SleepNannyTests */ = {
+			isa = PBXGroup;
+			children = (
+				4ED30715F9C117C6F964FC36 /* SimulationTests.swift */,
+			);
+			path = SleepNannyTests;
+			sourceTree = "<group>";
+		};
+		A50227ACF4E77C4FD65DBA30 = {
+			isa = PBXGroup;
+			children = (
+				E9D57FE718062413A4EFC5AA /* SleepNanny */,
+				9A32DF565AFA70DE40FB5CD8 /* SleepNannyTests */,
+				DFFD6F7DAD934E2C2D6D149A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DFFD6F7DAD934E2C2D6D149A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B538E657029A3F6A926BA067 /* SleepNanny.app */,
+				B017C4BF1C2FF6279497EBB1 /* SleepNannyTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E9D57FE718062413A4EFC5AA /* SleepNanny */ = {
+			isa = PBXGroup;
+			children = (
+				41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */,
+				27B03643AD79A02C1ABB7A61 /* Development */,
+				512BCAF511874DE727295BB8 /* Diagnostics */,
+			);
+			path = SleepNanny;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CCAA98756238C9F3B4448EA5 /* SleepNanny */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AFA620823F190E5E7F99AA3A /* Build configuration list for PBXNativeTarget "SleepNanny" */;
+			buildPhases = (
+				415F31A5C47F2CB35725A366 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SleepNanny;
+			packageProductDependencies = (
+			);
+			productName = SleepNanny;
+			productReference = B538E657029A3F6A926BA067 /* SleepNanny.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FE1DFF862519007062421287 /* SleepNannyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 942755BE23F0C0978E27A61D /* Build configuration list for PBXNativeTarget "SleepNannyTests" */;
+			buildPhases = (
+				FD9C6A0FFF9323EC26EF7B64 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				474E45BBA4DEE586F35AA782 /* PBXTargetDependency */,
+			);
+			name = SleepNannyTests;
+			packageProductDependencies = (
+			);
+			productName = SleepNannyTests;
+			productReference = B017C4BF1C2FF6279497EBB1 /* SleepNannyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8CA74F4A4FE9F05D3C8A7BE5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = CC0939C10CB786DCAE5880B0 /* Build configuration list for PBXProject "SleepNanny" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A50227ACF4E77C4FD65DBA30;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DFFD6F7DAD934E2C2D6D149A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CCAA98756238C9F3B4448EA5 /* SleepNanny */,
+				FE1DFF862519007062421287 /* SleepNannyTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		415F31A5C47F2CB35725A366 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */,
+				24B3B09135304484ADA3457B /* SleepNannyApp.swift in Sources */,
+				BFC0C695B02C856527A849BD /* TestBench.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD9C6A0FFF9323EC26EF7B64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				607232C838169416A89B7F59 /* SimulationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		474E45BBA4DEE586F35AA782 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CCAA98756238C9F3B4448EA5 /* SleepNanny */;
+			targetProxy = ED34D0BB9017CF7C68412F57 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2DBECFAD3F8D2F60E44D3EE5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.parttimehacker.SleepNannyTests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SleepNanny.app/SleepNanny";
+			};
+			name = Release;
+		};
+		46AD752D3463625ED305D96E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.parttimehacker.SleepNannyTests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SleepNanny.app/SleepNanny";
+			};
+			name = Debug;
+		};
+		845D5411B50B557905E8B5FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B35104074ADCD1ECEE49B08F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.parttimehacker.SleepNanny;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E884898878640EEA2717A4DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.parttimehacker.SleepNanny;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F59CC8F4FF6C936B14E23B45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		942755BE23F0C0978E27A61D /* Build configuration list for PBXNativeTarget "SleepNannyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				46AD752D3463625ED305D96E /* Debug */,
+				2DBECFAD3F8D2F60E44D3EE5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AFA620823F190E5E7F99AA3A /* Build configuration list for PBXNativeTarget "SleepNanny" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E884898878640EEA2717A4DA /* Debug */,
+				B35104074ADCD1ECEE49B08F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CC0939C10CB786DCAE5880B0 /* Build configuration list for PBXProject "SleepNanny" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				845D5411B50B557905E8B5FE /* Debug */,
+				F59CC8F4FF6C936B14E23B45 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8CA74F4A4FE9F05D3C8A7BE5 /* Project object */;
+}

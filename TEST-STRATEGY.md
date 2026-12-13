@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document version | 1.0 |
-| Status | Proposed for product owner acceptance |
+| Document version | 1.1 |
+| Status | Accepted in principle; budget-policy revision for owner review |
 | Date | December 13, 2026 |
 | Product owner | Dave Wilson |
 | Repository | https://github.com/parttimehacker/SleepNanny |
@@ -43,8 +43,8 @@ Use an explicit event occurrence time, receipt time, source and identifier where
 
 | Level | Environment | Primary validation | Cadence |
 |---|---|---|---|
-| L1 | Swift Testing or equivalent unit tests | Domain rules, state transitions, time and evidence logic | Every increment |
-| L2 | Integration tests and Xcode Simulator | End-to-end scripted scenarios, persistence, UI and effect requests | Every increment as applicable |
+| L1 | Swift Testing or equivalent unit tests | Domain rules, state transitions, time and evidence logic | Targeted each code increment as applicable |
+| L2 | Integration tests and Xcode Simulator | End-to-end scripted scenarios, persistence, UI and effect requests | Targeted when integration behavior changes; broad suite at milestones |
 | L3 | Physical iPhone, wired charger and owner's wireless pad | Apple event delivery, permissions, actual notifications, power behavior and suspension | Platform-related increments |
 | L4 | Actual nightly field use | Habit formation, reliability, burden and trust | Before version 1.0 release |
 
@@ -177,11 +177,23 @@ CDSD defect workflow: product owner observes issue → sanitized reproduction �
 
 ## 10. Increment gates and reporting
 
-Before an increment: document objective, linked requirements, risks, architecture implications, scenario IDs and acceptance criteria. During implementation: add or update tests, run relevant existing regression suites, record failures and limitations. After implementation: report commit/branch, build and test commands, environment, pass/fail/skip counts, unmet criteria and manual evidence still required. Distinguish not run from passed. Codex cannot substitute simulator results for physical device observation.
+Before an increment: document objective, linked requirements, risks, architecture implications, scenario IDs and acceptance criteria. During implementation: add or update tests, run targeted existing regression tests relevant to changed behavior, record failures and limitations. After implementation: report commit/branch, build and test commands, environment, pass/fail/skip counts, unmet criteria and manual evidence still required. Distinguish not run from passed. Codex cannot substitute simulator results for physical device observation.
 
-Suggested sequence: simulation/provider skeleton and lifecycle feasibility in Increment 1; charging feasibility in Increment 2; domain state/persistence in Increment 3; coaching and overrides in 4–5; parking/adherence in 6; HealthKit in 7; reporting in 8; integrated physical validation in 9; field trial in 10. Reconcile with ROADMAP.md when written. Every increment includes relevant regression tests; do not defer all test infrastructure to the end.
+Suggested sequence: simulation/provider skeleton and lifecycle feasibility in Increment 1; charging feasibility in Increment 2; domain state/persistence in Increment 3; coaching and overrides in 4–5; parking/adherence in 6; HealthKit in 7; reporting in 8; integrated physical validation in 9; field trial in 10. Reconcile with ROADMAP.md when written. Select regression tests according to the risk and scope of each increment; do not defer test infrastructure to the end.
 
 Version 1.0 release gate: passing applicable automated tests, documented physical validation of core supported automatic parking and lifecycle flows, functioning overrides, no known critical privacy or sleep-disrupting defects, honest uncertainty reporting, release-build isolation checks, and product owner acceptance. Unsupported states and residual risks must be explicitly accepted; if the automatic parking objective cannot be met, revisit scope with the owner. Bluetooth is not an escape hatch for version 1.0.
+
+### 10.1 Budget-conscious validation (owner constraint)
+
+Codex shall minimize AI usage spent on regression testing while retaining evidence for acceptance criteria. The scenario catalog is a reusable coverage inventory, not a requirement to implement or execute every scenario in every increment.
+
+- For each code increment, verify the build and run a small, relevant set of new or affected tests. Reuse existing tests and fixtures rather than generating redundant coverage. Documentation-only changes do not require a software build or regression run.
+- Reserve broad unit regression runs for significant milestones or changes with broad impact; run applicable full integration suites before major releases. Additional targeted checks are warranted for privacy, override, notification and sleep-disruption risks.
+- Prefer a single concise test invocation and summary where practical. Do not repeatedly analyze passing output, rerun unchanged successful tests, or investigate unrelated failures without owner approval. A rerun after a relevant fix is appropriate.
+- Report failures, skipped tests, and untested risks briefly. If substantial new test work, repeated debugging, or broad regression analysis is needed, stop and request owner approval before spending further AI budget. Do not silently waive acceptance criteria.
+- Use local scripts or existing CI to run established suites when available; do not assume they are configured. Keep Codex focused on implementation and actionable failures. No numerical AI budget cap is assumed.
+
+Carry this policy into AGENTS.md and increment instructions. Physical-device feasibility and release safety gates remain unchanged.
 
 ## 11. Personal field trial
 
@@ -206,3 +218,4 @@ No repository change or test run is implied by this document. Exact target layou
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-12-13 | Initial strategy incorporating virtual time, injected providers, shared domain engine, Test Bench, isolated data, diagnostic replay and layered validation. |
+| 1.1 | 2026-12-13 | Added owner-directed risk-based, budget-conscious regression policy and clarified testing cadence. |

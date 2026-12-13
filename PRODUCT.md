@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Document version | 1.0 |
-| Status | Proposed for product owner acceptance |
+| Document version | 1.1 |
+| Status | Accepted in principle; budget-policy revision for owner review |
 | Date | December 13, 2026 |
 | Product owner | Dave Wilson |
 | Repository | https://github.com/parttimehacker/SleepNanny |
 | Parent document | PROJECT.md v1.0 (accepted) |
-| Companion document | TEST-STRATEGY.md v1.0 |
+| Companion document | TEST-STRATEGY.md v1.1 |
 
 ## 1. Purpose and baseline
 
@@ -111,7 +111,7 @@ Suggested weekly metrics: eligible nights, nights with positive parking evidence
 
 Local-first storage; minimal permissions; no personal records or identifying logs in the public repository. No private APIs or unsupported background execution techniques. Preserve event provenance, distinguish scheduling from actual notification delivery, and offer history deletion and sanitized export. Accessibility and low-interaction design should be tested, including VoiceOver and Dynamic Type.
 
-The companion TEST-STRATEGY.md defines engineering and validation requirements. A simulated pass cannot establish a physical platform capability. Version 1.0 acceptance requires documented feasibility for the core automatic parking flow, one-schedule integration, effective overrides, honest evidence, local privacy and authorized sleep statistics. If a core objective is not achievable, present alternatives to the product owner rather than silently weakening it.
+The companion TEST-STRATEGY.md defines engineering and validation requirements. Testing shall be proportional to risk and increment scope, minimizing Codex AI usage for regression work; broad testing is reserved for justified milestones and releases. Significant unrelated testing or investigation requires product owner approval. A simulated pass cannot establish a physical platform capability. Version 1.0 acceptance requires documented feasibility for the core automatic parking flow, one-schedule integration, effective overrides, honest evidence, local privacy and authorized sleep statistics. If a core objective is not achievable, present alternatives to the product owner rather than silently weakening it.
 
 A 14-night personal field trial is proposed, with baseline comparison where available. Track reliability, interaction burden, reminder usefulness, parking habit and subjective sleep outcomes. Do not infer medical efficacy. The product owner approves release and any residual limitations. Bluetooth stays deferred until version 1.0 is in actual use.
 
@@ -141,3 +141,4 @@ Next: reconcile PROJECT.md in a controlled revision, elaborate STORIES.md, DOMAI
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-12-13 | Initial product definition incorporating accepted project baseline, mandatory charging, zero-interaction objective and testability decisions. |
+| 1.1 | 2026-12-13 | Incorporated owner constraint on Codex regression-testing expenditure; functional requirements unchanged. |

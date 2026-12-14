@@ -8,13 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		24B3B09135304484ADA3457B /* SleepNannyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */; };
+		4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E774AF080FDF4E8EB02F3E /* EventLog.swift */; };
+		55482C8430D040A900216A50 /* Assets.xcassets in Sources */ = {isa = PBXBuildFile; fileRef = 55482ACD30D03BBE00216A50 /* Assets.xcassets */; };
+		607232C838169416A89B7F59 /* SimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED30715F9C117C6F964FC36 /* SimulationTests.swift */; };
 		AA0000000000000000000001 /* LifecycleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* LifecycleStore.swift */; };
 		AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */; };
 		AA0000000000000000000003 /* PowerStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* PowerStatus.swift */; };
-		AA0000000000000000000005 /* TestReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* TestReminders.swift */; };
 		AA0000000000000000000004 /* RecordChargerEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* RecordChargerEvent.swift */; };
-		4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E774AF080FDF4E8EB02F3E /* EventLog.swift */; };
-		607232C838169416A89B7F59 /* SimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED30715F9C117C6F964FC36 /* SimulationTests.swift */; };
+		AA0000000000000000000005 /* TestReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* TestReminders.swift */; };
 		BFC0C695B02C856527A849BD /* TestBench.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6278049D67553690ACC69110 /* TestBench.swift */; };
 /* End PBXBuildFile section */
 
@@ -30,17 +31,26 @@
 
 /* Begin PBXFileReference section */
 		41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepNannyApp.swift; sourceTree = "<group>"; };
-		BB0000000000000000000001 /* LifecycleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifecycleStore.swift; sourceTree = "<group>"; };
-		BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSleepLifecycleEvent.swift; sourceTree = "<group>"; };
-		BB0000000000000000000003 /* PowerStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerStatus.swift; sourceTree = "<group>"; };
-		BB0000000000000000000005 /* TestReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestReminders.swift; sourceTree = "<group>"; };
-		BB0000000000000000000004 /* RecordChargerEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordChargerEvent.swift; sourceTree = "<group>"; };
 		49E774AF080FDF4E8EB02F3E /* EventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLog.swift; sourceTree = "<group>"; };
 		4ED30715F9C117C6F964FC36 /* SimulationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationTests.swift; sourceTree = "<group>"; };
+		55482ACD30D03BBE00216A50 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6278049D67553690ACC69110 /* TestBench.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestBench.swift; sourceTree = "<group>"; };
 		B017C4BF1C2FF6279497EBB1 /* SleepNannyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SleepNannyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B538E657029A3F6A926BA067 /* SleepNanny.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SleepNanny.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000001 /* LifecycleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifecycleStore.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSleepLifecycleEvent.swift; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* PowerStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerStatus.swift; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* RecordChargerEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordChargerEvent.swift; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* TestReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestReminders.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		55482ACE30D03D1A00216A50 /* Art */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Art;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
 		27B03643AD79A02C1ABB7A61 /* Development */ = {
@@ -88,6 +98,7 @@
 		E9D57FE718062413A4EFC5AA /* SleepNanny */ = {
 			isa = PBXGroup;
 			children = (
+				55482ACE30D03D1A00216A50 /* Art */,
 				41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */,
 				BB0000000000000000000001 /* LifecycleStore.swift */,
 				BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */,
@@ -96,6 +107,7 @@
 				BB0000000000000000000004 /* RecordChargerEvent.swift */,
 				27B03643AD79A02C1ABB7A61 /* Development */,
 				512BCAF511874DE727295BB8 /* Diagnostics */,
+				55482ACD30D03BBE00216A50 /* Assets.xcassets */,
 			);
 			path = SleepNanny;
 			sourceTree = "<group>";
@@ -112,6 +124,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				55482ACE30D03D1A00216A50 /* Art */,
 			);
 			name = SleepNanny;
 			packageProductDependencies = (
@@ -172,6 +187,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				55482C8430D040A900216A50 /* Assets.xcassets in Sources */,
 				4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */,
 				24B3B09135304484ADA3457B /* SleepNannyApp.swift in Sources */,
 				AA0000000000000000000001 /* LifecycleStore.swift in Sources */,
@@ -303,6 +319,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -326,6 +343,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

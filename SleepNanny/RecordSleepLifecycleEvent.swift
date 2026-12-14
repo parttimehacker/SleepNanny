@@ -31,9 +31,15 @@ struct RecordSleepLifecycleEvent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         do {
-            try LifecycleStore.shared.record(event, clock: SystemClock())
+            let receipt = ReceiptClock(now: SystemClock().now)
+            try LifecycleStore.shared.record(event, clock: receipt, power: BatteryMonitor.current())
         } catch {
             throw LifecycleError.saveFailed
+        }
+        do {
+            try LifecycleStore.sessions.reconcile()
+        } catch {
+            throw SessionSaveError()
         }
         return .result()
     }

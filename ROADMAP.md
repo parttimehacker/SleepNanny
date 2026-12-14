@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Appearance revision for owner review; prior baseline accepted |
-| Date | December 13, 2026 |
+| Date | December 14, 2026 |
 | Repository | https://github.com/parttimehacker/SleepNanny |
 | Baseline | PROJECT.md v1.2; PRODUCT.md v1.2; TEST-STRATEGY.md v1.2; applicable companion appearance revisions |
 
@@ -36,6 +36,8 @@ Codex may recommend a disposition but cannot approve it. A simulator pass is not
 
 ### Gate G1 — Platform viability (after IP-04)
 
+**Disposition: [Revise — bounded progression authorized](docs/validation/G1.md), December 14, 2026. Not a technical Pass.** The owner authorized integrated prototype progression with all original G1 criteria and IP-02–04 deferred validation retained. Revisit outstanding G1 evidence during IP-09 before G2. Unresolved critical blockers require correction or an explicit owner-approved scope revision. This decision does not automatically authorize implementation.
+
 **Question:** Can SleepNanny deliver a credible zero-interaction parking experience without duplicating Apple's sleep schedule?
 
 Required evidence: F1–F3 reports, actual-device outcomes and limitations, automation setup instructions, one integrated compressed scenario, and real Apple sleep lifecycle observations. Use the physical-condition matrix in TEST-STRATEGY.md; its proposed initial three repetitions per feasible core condition are a bounded starting point, not a statistical reliability claim. Distinguish foreground, background, suspended, locked, force-quit and restart where safely reproducible. Record untested states explicitly. Test events and synthetic time do not replace actual sleep events.
@@ -46,10 +48,12 @@ If unavailable or unreliable, propose a bounded alternative using supported nati
 
 ## 4. Phase 2 — Core behavioral functionality
 
+**Execution grouping (owner approved):** IP-05 and IP-06 run together under [IP-05/06](docs/increments/IP-05-06.md). IP-07 and IP-08 run together under the future packet `docs/increments/IP-07-08.md`. IP-09 remains separate and includes retained G1 integrated validation. Original IDs, objectives, minimum evidence and test traceability remain intact. Each packet requires separate authorization and acceptance. No production coaching before IP-07/08.
+
 | Increment | Objective and bounded scope | Minimum acceptance evidence |
 |---|---|---|
-| IP-05 | Implement deterministic engine, SleepSession and minimal persistence/recovery. | Synthetic evening-to-morning scenario across midnight; duplicate event is idempotent; missing wake does not fabricate completion; persisted state recovers. TS-017/031 and relevant TS-012. |
-| IP-06 | Implement power observations, parking inference and adherence. | Distinguish connected/full, disconnected, unknown and user report; stale evidence and gaps remain unknown; no location claim; focused tests selected from TS-001/004/005/018/025–027. |
+| IP-05 | **[Conditionally accepted](docs/validation/IP-05-06.md)** · Implement deterministic engine, SleepSession and minimal persistence/recovery. | Synthetic evening-to-morning scenario across midnight; duplicate event is idempotent; missing wake does not fabricate completion; persisted state recovers. TS-017/031 and relevant TS-012. |
+| IP-06 | **[Conditionally accepted](docs/validation/IP-05-06.md)** · Implement power observations, parking inference and adherence. | Distinguish connected/full, disconnected, unknown and user report; stale evidence and gaps remain unknown; no location claim; focused tests selected from TS-001/004/005/018/025–027. |
 | IP-07 | Implement bounded coaching policy and notification reconciliation. | Early parking remains silent; parking after reminder cancels eligible pending reminders; no obsolete overnight routine coaching; targeted TS-001/002/024. |
 | IP-08 | Implement in-app delay, silence, skip, suspend and resume. | Overrides persist and take precedence; excused nights not failures; expiry outside eligible window does not nag; targeted TS-008–010/020/021/032. |
 | IP-09 | Integrate a usable Today screen and minimal setup, status and diagnostic views with validated adapters. | Owner can set up automations, designate station, observe state, override and use a compressed end-to-end scenario plus an actual evening/morning. Identify unknowns and degraded integration. |
@@ -122,12 +126,15 @@ The product owner conditionally accepted [IP-02 — Apple Sleep Lifecycle Integr
 
 The product owner conditionally accepted [IP-03 — Wireless Charging Detection](docs/validation/IP-03.md) on December 14, 2026. Six physical iPhone checks passed, including wireless pad connection and removal. Physical Shortcuts invocation, charger receipt persistence, locked automatic charger events, wired comparison and extended charging conditions remain unverified and deferred to integrated application validation.
 
-The product owner conditionally accepted [IP-04 — Notification Feasibility](docs/validation/IP-04.md) on December 14, 2026. All six reported iPhone checks passed. Focus behavior, authorization edge cases, overnight cutoff and integrated notification suppression after parking or overrides remain unverified and deferred to integrated application validation. All IP-02 and IP-03 deferrals remain open. G1 remains open. IP-05 requires separate owner authorization.
+The product owner conditionally accepted [IP-04 — Notification Feasibility](docs/validation/IP-04.md) on December 14, 2026. All six reported iPhone checks passed. Focus behavior, authorization edge cases, overnight cutoff and integrated notification suppression after parking or overrides remain unverified and deferred to integrated application validation. All IP-02 and IP-03 deferrals remain open.
+
+On December 14, 2026 the owner chose [G1 Revise](docs/validation/G1.md) and approved three Phase 2 packets. Following preparation and review, the owner separately authorized IP-05/06 implementation. The owner conditionally accepted [IP-05/06](docs/validation/IP-05-06.md) on December 14, 2026 after six physical iPhone checks passed. Additional physical Test Bench validation, exceptional storage failures and exceptional clock changes are deferred to integrated validation. All IP-02–04 deferrals remain open. G1 remains Revise and G2 remains pending.
 
 ## Revision history
 
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-12-13 | Initial roadmap: four phases, 19 increments, four owner-controlled decision gates and cost-conscious validation. |
+| 1.2 | 2026-12-14 | Recorded G1 Revise and consolidated Phase 2 into three packets while retaining all original gate evidence and deferred checks. |
 
 Appearance work is deferred to IP-11; IP-01–IP-04 use basic native controls and G1 has no visual-style acceptance requirement. IP-05–IP-09 prioritize functional UI. Both styles are included in G3 feature completeness and evaluated during field use. No new increment or gate is created.

@@ -152,3 +152,104 @@ struct ReminderTests {
         }
     }
 }
+
+@MainActor
+struct SessionTests {
+    @Test func replayAcrossMidnight() throws {
+        var sim = Simulation()
+        sim.advanceHours(23)
+        sim.emit(.windDown)
+        let start = try #require(sim.engine.current?.start)
+        sim.emit(.bedtime)
+        sim.advanceHours(1)
+        #expect(sim.engine.current?.phase == "Overnight")
+        sim.advanceHours(7)
+        sim.emit(.wakeUp)
+        let completed = try #require(sim.engine.latest)
+        #expect(completed.id == start.id && start.zone == "UTC")
+        #expect(completed.end?.timestamp == sim.clock.now && completed.end?.occurredAt == nil)
+        #expect(completed.status == .completed && sim.engine.current == nil)
+        var replay = SessionEngine()
+        for event in sim.log.events { replay.receive(event) }
+        replay.receive(start)
+        sim.replay()
+        #expect(replay == sim.engine)
+        sim.reset()
+        #expect(sim.engine == SessionEngine() && replay.latest == completed)
+    }
+
+    @Test func unresolvedBoundaries() throws {
+        var sim = Simulation()
+        sim.emit(.wakeUp)
+        #expect(sim.engine.latest == nil && sim.engine.unresolved?.kind == .wakeUp)
+        sim.emit(.bedtime)
+        let partial = try #require(sim.engine.current)
+        #expect(partial.start.kind == .bedtime)
+        sim.advanceHours(24)
+        sim.emit(.windDown)
+        #expect(sim.engine.current?.id == partial.id && sim.engine.current?.uncertain == true)
+        let candidate = try #require(sim.engine.candidate)
+        sim.emit(.bedtime)
+        var engine = sim.engine
+        engine.confirmEvening(candidate.id)
+        #expect(engine.latest?.status == .incomplete && engine.latest?.end == nil)
+        #expect(engine.current?.id == candidate.id && engine.current?.bedtime != nil)
+        var late = EventLog()
+        late.record(.wakeUp, source: .synthetic, clock: VirtualClock())
+        engine.receive(try #require(late.events.last))
+        #expect(engine.current?.status == .open && engine.historyGap)
+    }
+
+    @Test func powerIsPointEvidence() {
+        var sim = Simulation()
+        sim.powerState = .full
+        sim.emitPower()
+        #expect(sim.engine.parking(at: sim.clock.now) == "Inferred parked")
+        sim.advanceMinute()
+        sim.emit(.windDown)
+        sim.emit(.parkingReport)
+        #expect(sim.engine.current?.priorSample?.power?.state == .full)
+        #expect(sim.engine.current?.positive == nil && sim.engine.current?.report != nil)
+        #expect(sim.engine.parking(at: sim.clock.now) == "Unknown")
+        sim.powerState = .charging
+        sim.emitPower()
+        sim.level = 100
+        sim.levelKnown = true
+        sim.powerState = .unplugged
+        sim.emitPower()
+        #expect(sim.engine.parking(at: sim.clock.now) == "Power disconnected")
+        sim.powerState = .unknown
+        sim.emitPower()
+        #expect(sim.engine.parking(at: sim.clock.now) == "Unknown")
+        #expect(sim.engine.current?.positive != nil && sim.engine.current?.unplugged != nil)
+    }
+
+    @Test func durableReceiptCheckpoints() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        func store(_ name: String) -> LifecycleStore {
+            LifecycleStore(configuration: ModelConfiguration(url: directory.appending(path: name), cloudKitDatabase: .none))
+        }
+        let lifecycle = store("life.store")
+        let charger = store("charger.store")
+        var clock = VirtualClock()
+        try lifecycle.record(.windDown, clock: clock)
+        clock.advanceMinute()
+        try charger.recordCharger(.connected, receipt: ReceiptClock(now: clock.now),
+                                  power: PowerReading(state: .unplugged, percentage: 100))
+        let receipts = try lifecycle.events()
+        let first = try store("session.store").reconcile(lifecycle: lifecycle, charger: charger)
+        #expect(first.current?.id == receipts.first?.id && first.lastCharger?.kind == .connected)
+        #expect(first.current?.positive == nil && first.current?.unplugged != nil)
+        let recovered = try store("session.store").reconcile(lifecycle: lifecycle, charger: charger)
+        #expect(recovered == first && recovered.parking(at: clock.now.addingTimeInterval(1)) == "Unknown")
+        #expect(try lifecycle.events() == receipts)
+        var checkpoint = SessionCheckpoint()
+        checkpoint.ingest(lifecycle: receipts, charger: [])
+        var tail = EventLog()
+        tail.record(.wakeUp, source: .synthetic, clock: clock)
+        checkpoint.ingest(lifecycle: tail.events, charger: [])
+        #expect(checkpoint.engine.historyGap && checkpoint.engine.latest?.status == .incomplete)
+    }
+}

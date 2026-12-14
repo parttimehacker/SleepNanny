@@ -13,18 +13,21 @@ struct DiagnosticEvent: Identifiable, Equatable, Codable {
         case simulatedDue = "Simulated reminder due"
         case parked = "Canceled after simulated parking"
         case overridden = "Canceled by simulated override"
+        case parkingReport = "Parking report"
         case marker
         case windDown = "Wind Down"
         case bedtime = "Bedtime"
         case wakeUp = "Wake Up"
     }
-    enum Source: String, Codable { case application, synthetic, appIntent }
+    enum Source: String, Codable { case application, synthetic, appIntent, user, uiKit }
 
     let id: UUID
     let timestamp: Date
     let kind: Kind
     let source: Source
     let power: PowerReading?
+    var zone: String?
+    var occurredAt: Date?
 }
 
 protocol EventClock {
@@ -39,8 +42,8 @@ struct EventLog: Codable {
     private static let capacity = 100
     private(set) var events: [DiagnosticEvent] = []
 
-    mutating func record(_ kind: DiagnosticEvent.Kind, source: DiagnosticEvent.Source, clock: some EventClock, power: PowerReading? = nil) {
-        events.append(DiagnosticEvent(id: UUID(), timestamp: clock.now, kind: kind, source: source, power: power))
+    mutating func record(_ kind: DiagnosticEvent.Kind, source: DiagnosticEvent.Source, clock: some EventClock, power: PowerReading? = nil, zone: String? = nil) {
+        events.append(DiagnosticEvent(id: UUID(), timestamp: clock.now, kind: kind, source: source, power: power, zone: zone))
         if events.count > Self.capacity {
             events.removeFirst()
         }

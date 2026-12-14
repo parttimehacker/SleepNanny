@@ -30,6 +30,11 @@ struct RecordChargerEvent: AppIntent {
         } catch {
             throw LifecycleError.saveFailed
         }
+        do {
+            try LifecycleStore.sessions.reconcile()
+        } catch {
+            throw SessionSaveError()
+        }
         return .result()
     }
 }

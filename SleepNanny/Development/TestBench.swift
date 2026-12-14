@@ -4,6 +4,10 @@ import SwiftUI
 struct VirtualClock: EventClock {
     private(set) var now = Date(timeIntervalSince1970: 1_767_225_600)
 
+    mutating func advance(hours: Int) {
+        now.addTimeInterval(Double(hours) * 3600)
+    }
+
     mutating func advanceMinute() {
         now.addTimeInterval(60)
     }
@@ -56,11 +60,25 @@ struct Simulation {
         }
     }
 
+    private(set) var engine = SessionEngine()
+
+    mutating func advanceHours(_ hours: Int) {
+        clock.advance(hours: hours)
+        if reminders.advance(to: clock.now) { emit(.simulatedDue) }
+    }
+
+    mutating func replay() {
+        if let event = log.events.last { engine.receive(event) }
+    }
+
     var clock = VirtualClock()
     private(set) var log = EventLog()
 
-    mutating func emit(_ kind: DiagnosticEvent.Kind = .marker) {
-        log.record(kind, source: .synthetic, clock: clock)
+    mutating func emit(_ kind: DiagnosticEvent.Kind = .marker, distinctEvening: Bool = false) {
+        log.record(kind, source: .synthetic, clock: clock, zone: "UTC")
+        if let event = log.events.last {
+            engine.receive(event, distinctEvening: distinctEvening)
+        }
     }
 
     var powerState = PowerReading.State.unknown
@@ -69,7 +87,8 @@ struct Simulation {
 
     mutating func emitPower() {
         let power = PowerReading(state: powerState, percentage: levelKnown ? level : nil)
-        log.record(.powerSample, source: .synthetic, clock: clock, power: power)
+        log.record(.powerSample, source: .synthetic, clock: clock, power: power, zone: "UTC")
+        replay()
     }
 
     mutating func reset() {
@@ -90,6 +109,21 @@ struct TestBench: View {
                     Button("Emit synthetic \(kind.rawValue)") { simulation.emit(kind) }
                 }
                 Button("Reset simulation", role: .destructive) { simulation.reset() }
+            }
+            Section("Synthetic session") {
+                SessionStatus(engine: simulation.engine)
+                    .environment(\.timeZone, TimeZone.gmt)
+                Text("Parking now · \(simulation.engine.parking(at: simulation.clock.now))")
+                Button("Advance 23 hours") { simulation.advanceHours(23) }
+                Button("Advance 1 hour") { simulation.advanceHours(1) }
+                Button("Replay last event") { simulation.replay() }
+                    .disabled(simulation.log.events.isEmpty)
+                Button("Next evening · Wind Down") {
+                    simulation.advanceHours(24)
+                    simulation.emit(.windDown, distinctEvening: true)
+                }
+                Button("Simulate parking report") { simulation.emit(.parkingReport) }
+                    .disabled(simulation.engine.current == nil)
             }
             Section("Simulated reminder · No device notifications") {
                 switch simulation.reminders.state {

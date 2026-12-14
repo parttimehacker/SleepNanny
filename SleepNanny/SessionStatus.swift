@@ -32,7 +32,7 @@ struct SessionStatus: View {
             }
             if let end = session.end { Text("Wake Up · \(end.timestamp.formatted())") }
             if session.status == .incomplete { Text("No matching Wake Up") }
-            if let prior = session.priorSample, prior.timestamp < session.start.timestamp {
+            if session.suspended != true, let prior = session.priorSample, prior.timestamp < session.start.timestamp {
                 Text("Prior sample · \(prior.power?.state.rawValue ?? "Unknown") · Historical only")
             }
             if let positive = session.positive {
@@ -40,6 +40,8 @@ struct SessionStatus: View {
             }
             if session.unplugged != nil { Text("Disconnection observed · Removal unknown") }
             if session.report != nil { Text("User reported parking · Power assessed separately") }
+            if session.excused == true { Text("Skipped interval · Excused") }
+            if session.suspended == true { Text("Tracking suspended · Coverage gap") }
             if session.uncertain { Text("Boundary association uncertain") }
             if session.positive == nil && session.unplugged == nil { Text("Power evidence unknown") }
             Text("Coverage between samples unknown").foregroundStyle(.secondary)

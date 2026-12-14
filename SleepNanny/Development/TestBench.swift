@@ -47,6 +47,7 @@ struct Simulation {
 
     mutating func advanceMinute() {
         clock.advanceMinute()
+        engine.coaching.expire(at: clock.now)
         if reminders.advance(to: clock.now) { emit(.simulatedDue) }
     }
 
@@ -62,8 +63,40 @@ struct Simulation {
 
     private(set) var engine = SessionEngine()
 
+    private(set) var recordedRequests: [String] = []
+    private(set) var simulatedPending: String?
+
+    private var sample: PowerReading {
+        PowerReading(state: powerState, percentage: levelKnown ? level : nil)
+    }
+
+    private mutating func coach(_ event: DiagnosticEvent?) {
+        switch engine.evaluate(event, at: clock.now, ready: true, fresh: event?.power?.state) {
+        case .request(let id):
+            recordedRequests.append(id)
+            if recordedRequests.count > 100 { recordedRequests.removeFirst() }
+            simulatedPending = id
+            engine.coaching.outcome = "Simulated request · \(engine.coaching.count) of 3"
+        case .cancel:
+            if simulatedPending != nil { engine.coaching.outcome = "Simulated cancellation" }
+            simulatedPending = nil
+        case .hold: break
+        }
+    }
+
+    mutating func select(_ mode: CoachingMode) {
+        engine.changeMode(mode, id: UUID(), at: clock.now)
+        if mode == .active { emitPower() } else { coach(nil) }
+    }
+
+    mutating func advanceTenMinutes(fresh: Bool) {
+        for _ in 0..<10 { advanceMinute() }
+        if fresh { emitPower() } else { emit(.powerSample) }
+    }
+
     mutating func advanceHours(_ hours: Int) {
         clock.advance(hours: hours)
+        engine.coaching.expire(at: clock.now)
         if reminders.advance(to: clock.now) { emit(.simulatedDue) }
     }
 
@@ -75,9 +108,13 @@ struct Simulation {
     private(set) var log = EventLog()
 
     mutating func emit(_ kind: DiagnosticEvent.Kind = .marker, distinctEvening: Bool = false) {
-        log.record(kind, source: .synthetic, clock: clock, zone: "UTC")
+        log.record(kind, source: .synthetic, clock: clock, power: kind == .windDown ? sample : nil, zone: "UTC")
         if let event = log.events.last {
             engine.receive(event, distinctEvening: distinctEvening)
+            switch kind {
+            case .windDown, .bedtime, .wakeUp, .powerSample, .connected, .disconnected: coach(event)
+            default: break
+            }
         }
     }
 
@@ -86,9 +123,10 @@ struct Simulation {
     var level = 50
 
     mutating func emitPower() {
-        let power = PowerReading(state: powerState, percentage: levelKnown ? level : nil)
+        let power = sample
         log.record(.powerSample, source: .synthetic, clock: clock, power: power, zone: "UTC")
         replay()
+        coach(log.events.last)
     }
 
     mutating func reset() {
@@ -124,6 +162,13 @@ struct TestBench: View {
                 }
                 Button("Simulate parking report") { simulation.emit(.parkingReport) }
                     .disabled(simulation.engine.current == nil)
+            }
+            Section("Simulated coaching · No device requests") {
+                CoachingControls(coaching: simulation.engine.coaching) { simulation.select($0) }
+                Button("Advance 10 min · Fresh power") { simulation.advanceTenMinutes(fresh: true) }
+                Button("Advance 10 min · No sample") { simulation.advanceTenMinutes(fresh: false) }
+                Button("Simulate charger connected") { simulation.emit(.connected) }
+                Text("Wind Down uses the selected synthetic power state below.").font(.caption)
             }
             Section("Simulated reminder · No device notifications") {
                 switch simulation.reminders.state {

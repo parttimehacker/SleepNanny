@@ -22,16 +22,20 @@ struct RecordChargerEvent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        let live: DiagnosticEvent
         let receipt = ReceiptClock(now: SystemClock().now)
         let reading = BatteryMonitor.current()
         let available = reading.state != .unknown || reading.percentage != nil
         do {
-            try LifecycleStore.charger.recordCharger(event, receipt: receipt, power: available ? reading : nil)
+            live = try LifecycleStore.charger.recordCharger(event, receipt: receipt, power: available ? reading : nil)
         } catch {
+            CoachingCoordinator.shared.storageFailure()
             throw LifecycleError.saveFailed
         }
         do {
-            try LifecycleStore.sessions.reconcile()
+            let work = try CoachingCoordinator.shared.update(receipt: live)
+            await work.value
+            if CoachingCoordinator.shared.engine == nil { throw SessionSaveError() }
         } catch {
             throw SessionSaveError()
         }

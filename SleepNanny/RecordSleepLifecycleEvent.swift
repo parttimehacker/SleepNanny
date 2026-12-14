@@ -30,14 +30,18 @@ struct RecordSleepLifecycleEvent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        let live: DiagnosticEvent
         do {
             let receipt = ReceiptClock(now: SystemClock().now)
-            try LifecycleStore.shared.record(event, clock: receipt, power: BatteryMonitor.current())
+            live = try LifecycleStore.shared.record(event, clock: receipt, power: BatteryMonitor.current())
         } catch {
+            CoachingCoordinator.shared.storageFailure()
             throw LifecycleError.saveFailed
         }
         do {
-            try LifecycleStore.sessions.reconcile()
+            let work = try CoachingCoordinator.shared.update(receipt: live)
+            await work.value
+            if CoachingCoordinator.shared.engine == nil { throw SessionSaveError() }
         } catch {
             throw SessionSaveError()
         }

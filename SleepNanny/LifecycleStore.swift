@@ -52,18 +52,21 @@ final class LifecycleStore {
         try read(in: context()).1.events
     }
 
-    func record(_ choice: SleepLifecycleChoice, clock: some EventClock, power: PowerReading? = nil) throws {
+    @discardableResult
+    func record(_ choice: SleepLifecycleChoice, clock: some EventClock, power: PowerReading? = nil) throws -> DiagnosticEvent {
         try save(choice.kind, receipt: ReceiptClock(now: clock.now), power: power)
     }
 
-    func recordCharger(_ choice: ChargerChoice, receipt: ReceiptClock, power: PowerReading?) throws {
+    @discardableResult
+    func recordCharger(_ choice: ChargerChoice, receipt: ReceiptClock, power: PowerReading?) throws -> DiagnosticEvent {
         try save(choice == .connected ? .connected : .disconnected, receipt: receipt, power: power)
     }
 
-    private func save(_ kind: DiagnosticEvent.Kind, receipt: ReceiptClock, power: PowerReading?) throws {
+    private func save(_ kind: DiagnosticEvent.Kind, receipt: ReceiptClock, power: PowerReading?) throws -> DiagnosticEvent {
         let context = try context()
         var (snapshot, log) = try read(in: context)
         log.record(kind, source: .appIntent, clock: receipt, power: power, zone: TimeZone.current.identifier)
+        guard let receiptEvent = log.events.last else { throw LifecycleError.saveFailed }
         let data = try JSONEncoder().encode(log)
         if let snapshot {
             snapshot.versionOne = data
@@ -71,6 +74,7 @@ final class LifecycleStore {
             context.insert(LifecycleSnapshot(versionOne: data))
         }
         try context.save()
+        return receiptEvent
     }
 }
 
@@ -112,7 +116,8 @@ extension LifecycleStore {
 
     @discardableResult
     func reconcile(lifecycle: LifecycleStore = .shared, charger: LifecycleStore = .charger,
-                   input: DiagnosticEvent? = nil, confirm: UUID? = nil) throws -> SessionEngine {
+                   input: DiagnosticEvent? = nil, confirm: UUID? = nil,
+                   edit: (inout SessionEngine) -> Void = { _ in }) throws -> SessionEngine {
         let context = try context()
         let snapshot = try context.fetch(FetchDescriptor<LifecycleSnapshot>()).first
         var state = try snapshot.map { try JSONDecoder().decode(SessionCheckpoint.self, from: $0.versionOne) }
@@ -121,6 +126,7 @@ extension LifecycleStore {
         state.ingest(lifecycle: try lifecycle.events(), charger: try charger.events())
         if let confirm { state.engine.confirmEvening(confirm) }
         if let input { state.engine.receive(input) }
+        edit(&state.engine)
         let data = try JSONEncoder().encode(state)
         if let snapshot {
             snapshot.versionOne = data

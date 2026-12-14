@@ -48,14 +48,14 @@ If unavailable or unreliable, propose a bounded alternative using supported nati
 
 ## 4. Phase 2 — Core behavioral functionality
 
-**Execution grouping (owner approved):** IP-05 and IP-06 run together under [IP-05/06](docs/increments/IP-05-06.md). IP-07 and IP-08 run together under the future packet `docs/increments/IP-07-08.md`. IP-09 remains separate and includes retained G1 integrated validation. Original IDs, objectives, minimum evidence and test traceability remain intact. Each packet requires separate authorization and acceptance. No production coaching before IP-07/08.
+**Execution grouping (owner approved):** IP-05 and IP-06 run together under [IP-05/06](docs/increments/IP-05-06.md). IP-07 and IP-08 run together under [IP-07/08](docs/increments/IP-07-08.md). IP-09 remains separate and includes retained G1 integrated validation. Original IDs, objectives, minimum evidence and test traceability remain intact. Each packet requires separate authorization and acceptance. No production coaching before IP-07/08.
 
 | Increment | Objective and bounded scope | Minimum acceptance evidence |
 |---|---|---|
 | IP-05 | **[Conditionally accepted](docs/validation/IP-05-06.md)** · Implement deterministic engine, SleepSession and minimal persistence/recovery. | Synthetic evening-to-morning scenario across midnight; duplicate event is idempotent; missing wake does not fabricate completion; persisted state recovers. TS-017/031 and relevant TS-012. |
 | IP-06 | **[Conditionally accepted](docs/validation/IP-05-06.md)** · Implement power observations, parking inference and adherence. | Distinguish connected/full, disconnected, unknown and user report; stale evidence and gaps remain unknown; no location claim; focused tests selected from TS-001/004/005/018/025–027. |
-| IP-07 | Implement bounded coaching policy and notification reconciliation. | Early parking remains silent; parking after reminder cancels eligible pending reminders; no obsolete overnight routine coaching; targeted TS-001/002/024. |
-| IP-08 | Implement in-app delay, silence, skip, suspend and resume. | Overrides persist and take precedence; excused nights not failures; expiry outside eligible window does not nag; targeted TS-008–010/020/021/032. |
+| IP-07 | **[Conditionally accepted](docs/validation/IP-07-08.md)** · Implement bounded coaching policy and notification reconciliation. | Early parking remains silent; parking after reminder cancels eligible pending reminders; no obsolete overnight routine coaching; targeted TS-001/002/024. |
+| IP-08 | **[Conditionally accepted](docs/validation/IP-07-08.md)** · Implement in-app delay, silence, skip, suspend and resume. | Overrides persist and take precedence; excused nights not failures; expiry outside eligible window does not nag; targeted TS-008–010/020/021/032. |
 | IP-09 | Integrate a usable Today screen and minimal setup, status and diagnostic views with validated adapters. | Owner can set up automations, designate station, observe state, override and use a compressed end-to-end scenario plus an actual evening/morning. Identify unknowns and degraded integration. |
 
 ### Gate G2 — Ready for personal use (after IP-09)
@@ -129,6 +129,8 @@ The product owner conditionally accepted [IP-03 — Wireless Charging Detection]
 The product owner conditionally accepted [IP-04 — Notification Feasibility](docs/validation/IP-04.md) on December 14, 2026. All six reported iPhone checks passed. Focus behavior, authorization edge cases, overnight cutoff and integrated notification suppression after parking or overrides remain unverified and deferred to integrated application validation. All IP-02 and IP-03 deferrals remain open.
 
 On December 14, 2026 the owner chose [G1 Revise](docs/validation/G1.md) and approved three Phase 2 packets. Following preparation and review, the owner separately authorized IP-05/06 implementation. The owner conditionally accepted [IP-05/06](docs/validation/IP-05-06.md) on December 14, 2026 after six physical iPhone checks passed. Additional physical Test Bench validation, exceptional storage failures and exceptional clock changes are deferred to integrated validation. All IP-02–04 deferrals remain open. G1 remains Revise and G2 remains pending.
+
+The owner conditionally accepted [IP-07/08](docs/validation/IP-07-08.md) on December 14, 2026 after six physical iPhone checks passed. Remaining physical Test Bench checks, automatic follow-up execution, exceptional recovery, integrated notification cancellation and missing-event behavior remain unverified and deferred to IP-09. All IP-02 through IP-05/06 deferrals remain open. G1 remains Revise and G2 remains pending. IP-09 requires separate authorization.
 
 ## Revision history
 

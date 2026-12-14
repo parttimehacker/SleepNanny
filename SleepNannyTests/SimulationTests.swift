@@ -1,3 +1,4 @@
+import UIKit
 import Foundation
 import SwiftData
 import Testing
@@ -64,5 +65,60 @@ struct LifecycleTests {
         simulation.reset()
         #expect(simulation.log.events.isEmpty)
         #expect(simulation.clock.now == VirtualClock().now)
+    }
+}
+
+@MainActor
+struct PowerTests {
+    @Test func readingsAndVirtualPower() {
+        let cases: [(UIDevice.BatteryState, Float, PowerReading.State, Int?)] = [
+            (.charging, 0.42, .charging, 42), (.full, -1, .full, nil),
+            (.unplugged, 1, .unplugged, 100), (.unknown, 0.64, .unknown, 64),
+            (.unknown, .nan, .unknown, nil), (.charging, 2, .charging, nil)
+        ]
+        var simulation = Simulation()
+        simulation.clock.advanceMinute()
+        for (state, level, expected, percent) in cases {
+            let reading = PowerReading(state: expected, percentage: percent)
+            #expect(BatteryMonitor.reading(state: state, level: level) == reading)
+            simulation.powerState = expected
+            simulation.levelKnown = percent != nil
+            simulation.level = percent ?? 0
+            simulation.emitPower()
+            let last = simulation.log.events.last
+            #expect(last?.power == reading)
+            #expect(last?.source == .synthetic)
+            #expect(last?.timestamp == simulation.clock.now)
+        }
+        simulation.reset()
+        #expect(simulation.log.events.isEmpty)
+        #expect(simulation.powerState == .unknown)
+        #expect(!simulation.levelKnown)
+    }
+
+    @Test func chargerHistoryIsIndependent() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let lifecycle = ModelConfiguration(url: directory.appending(path: "lifecycle.store"), cloudKitDatabase: .none)
+        let charger = ModelConfiguration(url: directory.appending(path: "charger.store"), cloudKitDatabase: .none)
+        let original = LifecycleStore(configuration: lifecycle)
+        let clock = VirtualClock()
+        try original.record(.bedtime, clock: clock)
+        let before = try original.events()
+        let store = LifecycleStore(configuration: charger)
+        let receipt = ReceiptClock(now: clock.now)
+        let reading = PowerReading(state: .unplugged, percentage: 77)
+        try store.recordCharger(.connected, receipt: receipt, power: reading)
+        try store.recordCharger(.disconnected, receipt: receipt, power: nil)
+        var simulation = Simulation()
+        simulation.emitPower()
+        simulation.reset()
+        let saved = try store.events()
+        #expect(saved.map(\.kind) == [.connected, .disconnected])
+        #expect(saved.allSatisfy { $0.source == .appIntent && $0.timestamp == receipt.now })
+        #expect(saved.map(\.power) == [reading, nil])
+        #expect(try LifecycleStore(configuration: charger).events() == saved)
+        #expect(try LifecycleStore(configuration: lifecycle).events() == before)
     }
 }

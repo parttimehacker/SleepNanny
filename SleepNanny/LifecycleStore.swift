@@ -24,6 +24,9 @@ private final class LifecycleSnapshot {
 final class LifecycleStore {
     static let shared = LifecycleStore(configuration: ModelConfiguration(cloudKitDatabase: .none))
 
+    // A separate file keeps the lifecycle schema and its 100 receipts untouched.
+    static let charger = LifecycleStore(configuration: ModelConfiguration("Charger", cloudKitDatabase: .none))
+
     private let configuration: ModelConfiguration
     private var container: ModelContainer?
 
@@ -50,10 +53,17 @@ final class LifecycleStore {
     }
 
     func record(_ choice: SleepLifecycleChoice, clock: some EventClock) throws {
-        let receipt = ReceiptClock(now: clock.now)
+        try save(choice.kind, receipt: ReceiptClock(now: clock.now), power: nil)
+    }
+
+    func recordCharger(_ choice: ChargerChoice, receipt: ReceiptClock, power: PowerReading?) throws {
+        try save(choice == .connected ? .connected : .disconnected, receipt: receipt, power: power)
+    }
+
+    private func save(_ kind: DiagnosticEvent.Kind, receipt: ReceiptClock, power: PowerReading?) throws {
         let context = try context()
         var (snapshot, log) = try read(in: context)
-        log.record(choice.kind, source: .appIntent, clock: receipt)
+        log.record(kind, source: .appIntent, clock: receipt, power: power)
         let data = try JSONEncoder().encode(log)
         if let snapshot {
             snapshot.versionOne = data

@@ -52,8 +52,8 @@ final class LifecycleStore {
         try read(in: context()).1.events
     }
 
-    func record(_ choice: SleepLifecycleChoice, clock: some EventClock) throws {
-        try save(choice.kind, receipt: ReceiptClock(now: clock.now), power: nil)
+    func record(_ choice: SleepLifecycleChoice, clock: some EventClock, power: PowerReading? = nil) throws {
+        try save(choice.kind, receipt: ReceiptClock(now: clock.now), power: power)
     }
 
     func recordCharger(_ choice: ChargerChoice, receipt: ReceiptClock, power: PowerReading?) throws {
@@ -63,7 +63,7 @@ final class LifecycleStore {
     private func save(_ kind: DiagnosticEvent.Kind, receipt: ReceiptClock, power: PowerReading?) throws {
         let context = try context()
         var (snapshot, log) = try read(in: context)
-        log.record(kind, source: .appIntent, clock: receipt, power: power)
+        log.record(kind, source: .appIntent, clock: receipt, power: power, zone: TimeZone.current.identifier)
         let data = try JSONEncoder().encode(log)
         if let snapshot {
             snapshot.versionOne = data
@@ -71,5 +71,69 @@ final class LifecycleStore {
             context.insert(LifecycleSnapshot(versionOne: data))
         }
         try context.save()
+    }
+}
+
+// Separate versioned snapshot. Neither of the two receipt stores is migrated.
+// Receipt commits come first. An interrupted projection resumes from the same IDs.
+struct SessionCheckpoint: Codable {
+    var version = 1
+    var engine = SessionEngine()
+    private var lifecycleID: UUID?
+    private var chargerID: UUID?
+
+    private func suffix(_ events: [DiagnosticEvent], after id: UUID?) -> (ArraySlice<DiagnosticEvent>, Bool) {
+        if let id, let index = events.lastIndex(where: { $0.id == id }) {
+            return (events.suffix(from: index + 1), false)
+        }
+        return (events[...], id != nil || events.count == 100)
+    }
+
+    mutating func ingest(lifecycle: [DiagnosticEvent], charger: [DiagnosticEvent]) {
+        var (boundaries, lostLifecycle) = suffix(lifecycle, after: lifecycleID)
+        var (power, lostPower) = suffix(charger, after: chargerID)
+        if lostLifecycle || lostPower { engine.gap(lifecycle: lostLifecycle) }
+        // Preserve each log's append order even when the wall clock moves back.
+        while let boundary = boundaries.popFirst() {
+            while let sample = power.first, sample.timestamp < boundary.timestamp {
+                engine.receive(sample)
+                power.removeFirst()
+            }
+            engine.receive(boundary)
+        }
+        for sample in power { engine.receive(sample) }
+        lifecycleID = lifecycle.last?.id
+        chargerID = charger.last?.id
+    }
+}
+
+extension LifecycleStore {
+    static let sessions = LifecycleStore(configuration: ModelConfiguration("Sessions", cloudKitDatabase: .none))
+
+    @discardableResult
+    func reconcile(lifecycle: LifecycleStore = .shared, charger: LifecycleStore = .charger,
+                   input: DiagnosticEvent? = nil, confirm: UUID? = nil) throws -> SessionEngine {
+        let context = try context()
+        let snapshot = try context.fetch(FetchDescriptor<LifecycleSnapshot>()).first
+        var state = try snapshot.map { try JSONDecoder().decode(SessionCheckpoint.self, from: $0.versionOne) }
+            ?? SessionCheckpoint()
+        guard state.version == 1 else { throw LifecycleError.saveFailed }
+        state.ingest(lifecycle: try lifecycle.events(), charger: try charger.events())
+        if let confirm { state.engine.confirmEvening(confirm) }
+        if let input { state.engine.receive(input) }
+        let data = try JSONEncoder().encode(state)
+        if let snapshot {
+            snapshot.versionOne = data
+        } else {
+            context.insert(LifecycleSnapshot(versionOne: data))
+        }
+        try context.save()
+        return state.engine
+    }
+}
+
+struct SessionSaveError: LocalizedError {
+    var errorDescription: String? {
+        "Receipt saved. Session update failed. Reopen SleepNanny to retry."
     }
 }

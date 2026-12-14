@@ -12,8 +12,8 @@ struct SleepNannyApp: App {
         WindowGroup {
             NavigationStack {
                 List {
-                    ReminderExperiment(service: reminders)
                     PowerStatus()
+                    ReminderExperiment(service: reminders)
                     #if DEBUG
                     NavigationLink("Test Bench") { TestBench() }
                     #endif

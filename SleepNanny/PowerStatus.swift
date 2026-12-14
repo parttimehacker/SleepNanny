@@ -28,11 +28,35 @@ struct PowerStatus: View {
     @State private var sample: (reading: PowerReading, time: Date)?
     @State private var receipts: [DiagnosticEvent] = []
     @State private var failed = false
+    @State private var engine: SessionEngine?
+    @State private var sessionFailed = false
 
     var body: some View {
         Section {
+            if sessionFailed {
+                Text("Session unavailable. Unlock and refresh to retry.")
+            } else if let engine {
+                SessionStatus(engine: engine)
+                if let candidate = engine.candidate {
+                    Button("Confirm new evening · \(candidate.timestamp.formatted())") {
+                        updateSession(confirm: candidate.id)
+                    }
+                } else if let session = engine.current, session.report == nil {
+                    Button("Report parked (optional)") { updateSession(report: true) }
+                }
+            }
+        } header: {
+            Text("Sleep session")
+        } footer: {
+            Text("App Intent receipt times only. Sleep and waking are unverified. Parking reports cannot confirm power or location.")
+        }
+
+        Section {
             if let sample, phase == .active {
                 Text(sample.reading.summary).font(.headline)
+                if let engine {
+                    Text("At sample · \(engine.parking(at: sample.time))")
+                }
                 Text("UIKit · Observed \(sample.time.formatted(date: .omitted, time: .standard))")
                     .font(.caption)
             } else {
@@ -75,7 +99,23 @@ struct PowerStatus: View {
 
     private func observe() {
         guard phase == .active else { return }
-        sample = (BatteryMonitor.current(), SystemClock().now)
+        let reading = BatteryMonitor.current()
+        let now = SystemClock().now
+        sample = (reading, now)
+        updateSession(input: DiagnosticEvent(id: UUID(), timestamp: now, kind: .powerSample,
+                                             source: .uiKit, power: reading))
+    }
+
+    private func updateSession(input: DiagnosticEvent? = nil, report: Bool = false, confirm: UUID? = nil) {
+        let event = report ? DiagnosticEvent(id: UUID(), timestamp: SystemClock().now, kind: .parkingReport,
+                                              source: .user, power: nil) : input
+        do {
+            engine = try LifecycleStore.sessions.reconcile(input: event, confirm: confirm)
+            sessionFailed = false
+        } catch {
+            engine = nil
+            sessionFailed = true
+        }
     }
 
     private func refresh() {

@@ -15,6 +15,8 @@
 		AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */; };
 		AA0000000000000000000003 /* PowerStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* PowerStatus.swift */; };
 		AA0000000000000000000006 /* SessionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* SessionEngine.swift */; };
+		AA0000000000000000000008 /* Coaching.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* Coaching.swift */; };
+		AA0000000000000000000009 /* CoachingCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* CoachingCoordinator.swift */; };
 		AA0000000000000000000007 /* SessionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* SessionStatus.swift */; };
 		AA0000000000000000000004 /* RecordChargerEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* RecordChargerEvent.swift */; };
 		AA0000000000000000000005 /* TestReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* TestReminders.swift */; };
@@ -43,6 +45,8 @@
 		BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSleepLifecycleEvent.swift; sourceTree = "<group>"; };
 		BB0000000000000000000003 /* PowerStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerStatus.swift; sourceTree = "<group>"; };
 		BB0000000000000000000006 /* SessionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionEngine.swift; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* Coaching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coaching.swift; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* CoachingCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingCoordinator.swift; sourceTree = "<group>"; };
 		BB0000000000000000000007 /* SessionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStatus.swift; sourceTree = "<group>"; };
 		BB0000000000000000000004 /* RecordChargerEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordChargerEvent.swift; sourceTree = "<group>"; };
 		BB0000000000000000000005 /* TestReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestReminders.swift; sourceTree = "<group>"; };
@@ -108,6 +112,8 @@
 				BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */,
 				BB0000000000000000000003 /* PowerStatus.swift */,
 				BB0000000000000000000006 /* SessionEngine.swift */,
+				BB0000000000000000000008 /* Coaching.swift */,
+				BB0000000000000000000009 /* CoachingCoordinator.swift */,
 				BB0000000000000000000007 /* SessionStatus.swift */,
 				BB0000000000000000000005 /* TestReminders.swift */,
 				BB0000000000000000000004 /* RecordChargerEvent.swift */,
@@ -200,6 +206,8 @@
 				AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */,
 				AA0000000000000000000003 /* PowerStatus.swift in Sources */,
 				AA0000000000000000000006 /* SessionEngine.swift in Sources */,
+				AA0000000000000000000008 /* Coaching.swift in Sources */,
+				AA0000000000000000000009 /* CoachingCoordinator.swift in Sources */,
 				AA0000000000000000000007 /* SessionStatus.swift in Sources */,
 				AA0000000000000000000005 /* TestReminders.swift in Sources */,
 				AA0000000000000000000004 /* RecordChargerEvent.swift in Sources */,

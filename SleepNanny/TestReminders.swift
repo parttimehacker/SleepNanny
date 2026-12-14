@@ -6,7 +6,7 @@ protocol ReminderService {
     mutating func cancel()
 }
 
-private extension UNAuthorizationStatus {
+extension UNAuthorizationStatus {
     var allowsTest: Bool {
         switch self {
         case .authorized, .provisional, .ephemeral: true
@@ -27,6 +27,24 @@ private extension UNAuthorizationStatus {
 }
 
 final class LocalReminders: NSObject, UNUserNotificationCenterDelegate, ReminderService, Sendable {
+    static let shared = LocalReminders()
+    static let productionPrefix = "SleepNanny.parking."
+
+    func submitParking(_ id: String) async throws {
+        let content = UNMutableNotificationContent()
+        content.body = "Time to park your iPhone at its overnight charging station."
+        content.interruptionLevel = .active
+        try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
+    }
+
+    func parkingIDs() async -> [String] {
+        await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.productionPrefix) }
+    }
+
+    func cancelParking(_ ids: [String]) {
+        center.removePendingNotificationRequests(withIdentifiers: ids.filter { $0.hasPrefix(Self.productionPrefix) })
+    }
+
     private static let immediate = "SleepNanny.test.immediate"
     private static let scheduled = "SleepNanny.test.scheduled"
     private var center: UNUserNotificationCenter { .current() }
@@ -40,7 +58,7 @@ final class LocalReminders: NSObject, UNUserNotificationCenterDelegate, Reminder
                                 willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         let id = notification.request.identifier
-        completionHandler(id == Self.immediate || id == Self.scheduled ? [.banner, .list] : [])
+        completionHandler(id == Self.immediate || id == Self.scheduled || id.hasPrefix(Self.productionPrefix) ? [.banner, .list] : [])
     }
 
     func authorization() async -> UNAuthorizationStatus {

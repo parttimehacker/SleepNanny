@@ -28,12 +28,13 @@ struct PowerStatus: View {
     @State private var sample: (reading: PowerReading, time: Date)?
     @State private var receipts: [DiagnosticEvent] = []
     @State private var failed = false
-    @State private var engine: SessionEngine?
-    @State private var sessionFailed = false
+    @ObservedObject private var coordinator = CoachingCoordinator.shared
+    private var engine: SessionEngine? { coordinator.engine }
+    @State private var firstActivation = true
 
     var body: some View {
         Section {
-            if sessionFailed {
+            if coordinator.failure != nil && engine == nil {
                 Text("Session unavailable. Unlock and refresh to retry.")
             } else if let engine {
                 SessionStatus(engine: engine)
@@ -54,7 +55,7 @@ struct PowerStatus: View {
         Section {
             if let sample, phase == .active {
                 Text(sample.reading.summary).font(.headline)
-                if let engine {
+                if let engine, engine.coaching.mode != .suspend && engine.coaching.mode != .skip {
                     Text("At sample · \(engine.parking(at: sample.time))")
                 }
                 Text("UIKit · Observed \(sample.time.formatted(date: .omitted, time: .standard))")
@@ -68,10 +69,15 @@ struct PowerStatus: View {
             Text("Location, charger identity and wired or wireless connection are unverified.")
         }
         .onChange(of: phase, initial: true) {
-            if phase == .active { refresh() } else { sample = nil }
+            if phase == .active {
+                refresh()
+                firstActivation = false
+            } else { sample = nil }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryStateDidChangeNotification)) { _ in observe() }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in observe() }
+
+        CoachingStatus(coordinator: coordinator)
 
         Section {
             if failed {
@@ -109,13 +115,7 @@ struct PowerStatus: View {
     private func updateSession(input: DiagnosticEvent? = nil, report: Bool = false, confirm: UUID? = nil) {
         let event = report ? DiagnosticEvent(id: UUID(), timestamp: SystemClock().now, kind: .parkingReport,
                                               source: .user, power: nil) : input
-        do {
-            engine = try LifecycleStore.sessions.reconcile(input: event, confirm: confirm)
-            sessionFailed = false
-        } catch {
-            engine = nil
-            sessionFailed = true
-        }
+        _ = try? coordinator.update(input: event, confirm: confirm, recovery: firstActivation)
     }
 
     private func refresh() {

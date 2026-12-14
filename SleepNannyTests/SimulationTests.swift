@@ -170,7 +170,11 @@ struct SessionTests {
         #expect(completed.end?.timestamp == sim.clock.now && completed.end?.occurredAt == nil)
         #expect(completed.status == .completed && sim.engine.current == nil)
         var replay = SessionEngine()
-        for event in sim.log.events { replay.receive(event) }
+        // Replay the same live inputs and virtual decision times as the Test Bench.
+        for event in sim.log.events {
+            replay.receive(event)
+            _ = replay.evaluate(event, at: event.timestamp, ready: true, fresh: event.power?.state)
+        }
         replay.receive(start)
         sim.replay()
         #expect(replay == sim.engine)
@@ -251,5 +255,123 @@ struct SessionTests {
         tail.record(.wakeUp, source: .synthetic, clock: clock)
         checkpoint.ingest(lifecycle: tail.events, charger: [])
         #expect(checkpoint.engine.historyGap && checkpoint.engine.latest?.status == .incomplete)
+    }
+}
+
+@MainActor
+struct CoachingTests {
+    @Test func initialEvidenceAndReadiness() throws {
+        for state in PowerReading.State.allCases {
+            var sim = Simulation()
+            sim.powerState = state
+            sim.emit(.windDown)
+            #expect(sim.recordedRequests.count == (state == .unplugged ? 1 : 0))
+            let wind = try #require(sim.log.events.last)
+            var engine = SessionEngine()
+            engine.receive(wind)
+            let denied = engine.evaluate(wind, at: sim.clock.now, ready: false, fresh: state)
+            #expect(denied == .cancel && engine.coaching.count == 0)
+            var conflict = SessionEngine()
+            conflict.receive(wind)
+            let effect = conflict.evaluate(wind, at: sim.clock.now, ready: true, fresh: .charging)
+            #expect(effect == .cancel && conflict.coaching.count == 0)
+        }
+    }
+
+    @Test func boundedLiveRequests() throws {
+        var sim = Simulation()
+        sim.powerState = .unplugged
+        sim.emit(.windDown)
+        sim.replay()
+        sim.emitPower()
+        #expect(sim.recordedRequests.count == 1)
+        sim.advanceTenMinutes(fresh: true)
+        sim.advanceTenMinutes(fresh: true)
+        sim.emitPower()
+        #expect(Set(sim.recordedRequests).count == 3 && sim.recordedRequests.count == 3)
+        #expect(sim.recordedRequests.allSatisfy { $0.hasPrefix("SleepNanny.parking.") })
+        sim.emit(.connected)
+        #expect(sim.simulatedPending == nil)
+        sim.reset()
+        sim.powerState = .unplugged
+        sim.emit(.windDown)
+        var delayed = sim
+        delayed.advanceTenMinutes(fresh: false)
+        #expect(delayed.recordedRequests.count == 1 && delayed.simulatedPending == nil)
+        delayed.advanceTenMinutes(fresh: false)
+        delayed.advanceMinute()
+        delayed.emitPower()
+        #expect(delayed.recordedRequests.count == 1)
+        for kind in [DiagnosticEvent.Kind.windDown, .bedtime, .wakeUp, .connected] {
+            var copy = sim
+            copy.emit(kind)
+            #expect(copy.simulatedPending == nil)
+        }
+        sim.powerState = .charging
+        sim.emitPower()
+        #expect(sim.simulatedPending == nil)
+    }
+
+    @Test func pausesAndTracking() throws {
+        var sim = Simulation()
+        sim.powerState = .unplugged
+        sim.advanceHours(23)
+        sim.select(.skip)
+        sim.emit(.windDown)
+        sim.advanceHours(1)
+        #expect(sim.engine.coaching.mode == .skip && sim.engine.current?.excused == true)
+        #expect(sim.engine.current?.unplugged == nil && sim.recordedRequests.isEmpty)
+        sim.emit(.wakeUp)
+        sim.advanceHours(23)
+        sim.emit(.windDown)
+        #expect(sim.engine.coaching.mode == .active && sim.recordedRequests.count == 1)
+        sim.select(.suspend)
+        sim.powerState = .full
+        sim.advanceTenMinutes(fresh: true)
+        #expect(sim.engine.current?.suspended == true && sim.engine.current?.positive == nil)
+        #expect(sim.engine.current?.unplugged != nil && sim.simulatedPending == nil)
+        sim.select(.silence)
+        sim.powerState = .unplugged
+        sim.emitPower()
+        #expect(sim.recordedRequests.count == 1)
+        sim.select(.active)
+        #expect(sim.recordedRequests.count == 2)
+        for mode in [CoachingMode.halfHour, .hour] {
+            var paused = sim
+            paused.select(mode)
+            paused.emit(.bedtime)
+            paused.advanceHours(1)
+            paused.emitPower()
+            paused.select(.active)
+            #expect(paused.engine.coaching.mode == .active && paused.recordedRequests.count == 2)
+        }
+    }
+
+    @Test func checkpointAndIsolation() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        func store(_ file: String) -> LifecycleStore {
+            LifecycleStore(configuration: ModelConfiguration(url: directory.appending(path: file), cloudKitDatabase: .none))
+        }
+        let life = store("life.store")
+        let power = store("power.store")
+        let clock = VirtualClock()
+        let wind = try life.record(.windDown, clock: clock, power: PowerReading(state: .unplugged, percentage: 55))
+        let legacy = try store("session.store").reconcile(lifecycle: life, charger: power)
+        var recovery = try JSONDecoder().decode(SessionEngine.self, from: JSONEncoder().encode(legacy))
+        let quiet = recovery.evaluate(nil, at: clock.now, ready: true, fresh: .unplugged)
+        #expect(quiet == .cancel && recovery.coaching.count == 0)
+        let saved = try store("session.store").reconcile(lifecycle: life, charger: power) { state in
+            _ = state.evaluate(wind, at: clock.now, ready: true, fresh: .unplugged)
+            state.changeMode(.suspend, id: UUID(), at: clock.now)
+        }
+        var simulation = Simulation()
+        simulation.select(.active)
+        simulation.reset()
+        let reopened = try store("session.store").reconcile(lifecycle: life, charger: power)
+        #expect(reopened == saved && reopened.coaching.mode == .suspend)
+        #expect(reopened.coaching.identifier != nil && reopened.coaching.count == 1)
+        #expect(try life.events() == [wind])
     }
 }

@@ -13,6 +13,8 @@ struct SleepSession: Codable, Equatable, Identifiable {
     var unplugged: DiagnosticEvent?
     var report: DiagnosticEvent?
     var uncertain = false
+    var excused: Bool?
+    var suspended: Bool?
 
     var phase: String {
         switch status {
@@ -33,6 +35,38 @@ struct SleepSession: Codable, Equatable, Identifiable {
 
 // No implicit time windows. Each power reading describes one instant only.
 struct SessionEngine: Codable, Equatable {
+    // Optional storage keeps pre-coaching checkpoint payloads decodable.
+    private var storedCoaching: Coaching?
+    var coaching: Coaching {
+        get { storedCoaching ?? Coaching() }
+        set { storedCoaching = newValue }
+    }
+
+    mutating func changeMode(_ mode: CoachingMode, id: UUID, at time: Date) {
+        coaching.change(mode, id: id, at: time, session: current?.id)
+        markException()
+    }
+
+    private mutating func markException() {
+        if coaching.mode == .skip { current?.excused = true }
+        if coaching.mode == .suspend { current?.suspended = true }
+    }
+
+    private mutating func track(_ event: DiagnosticEvent) {
+        guard !coaching.excludes(event.timestamp) else { return }
+        current?.observe(event)
+    }
+
+    mutating func evaluate(_ event: DiagnosticEvent?, at time: Date, ready: Bool,
+                           fresh: PowerReading.State?) -> Coaching.Effect {
+        if let event, recentIDs.last != event.id {
+            return coaching.suppress("Superseded input")
+        }
+        let session = current
+        let gap = historyGap
+        return coaching.decide(session: session, gap: gap, live: event, now: time, ready: ready, fresh: fresh)
+    }
+
     private(set) var current: SleepSession?
     private(set) var latest: SleepSession?
     private(set) var lastSample: DiagnosticEvent?
@@ -72,8 +106,12 @@ struct SessionEngine: Codable, Equatable {
     private mutating func start(_ event: DiagnosticEvent) {
         current = SleepSession(start: event, priorSample: lastSample,
                                bedtime: event.kind == .bedtime ? event : nil)
+        if let session = current, coaching.pause != nil {
+            coaching.associate(session, distinct: !historyGap && event.kind == .windDown && candidate == nil)
+            markException()
+        }
         if event.power == nil, let sample = lastSample, sample.timestamp == event.timestamp {
-            current?.observe(sample)
+            track(sample)
         }
         candidate = nil
         awaitingAssociation = []
@@ -88,7 +126,7 @@ struct SessionEngine: Codable, Equatable {
         lastSample = nil
         start(event)
         if event.power != nil { lastSample = event }
-        current?.observe(event)
+        track(event)
         unresolved = nil
         for receipt in later { apply(receipt, distinctEvening: false) }
     }
@@ -147,13 +185,13 @@ struct SessionEngine: Codable, Equatable {
                 if event.power != nil { lastSample = event }
                 return
             }
-            current?.observe(event)
+            track(event)
             current?.end = event
             current?.status = .completed
             latest = current
             current = nil
         case .parkingReport:
-            current?.report = event
+            if !coaching.excludes(event.timestamp) { current?.report = event }
         case .connected, .disconnected:
             lastCharger = event
         default: break
@@ -161,7 +199,7 @@ struct SessionEngine: Codable, Equatable {
 
         if event.power != nil {
             lastSample = event
-            if candidate == nil { current?.observe(event) }
+            if candidate == nil { track(event) }
         }
     }
 }

@@ -6,7 +6,7 @@ struct SleepNannyApp: App {
     @State private var events: [DiagnosticEvent] = []
     @State private var readFailed = false
 
-    private let reminders = LocalReminders()
+    private let reminders = LocalReminders.shared
 
     var body: some Scene {
         WindowGroup {

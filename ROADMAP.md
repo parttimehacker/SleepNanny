@@ -30,7 +30,7 @@ Codex may recommend a disposition but cannot approve it. A simulator pass is not
 |---|---|---|
 | IP-00 | Complete CDSD foundation; reconcile PROJECT.md optional charging language and early roadmap numbering; establish AGENTS.md, README.md and PRIVACY.md. | Owner approves baseline and first increment instructions; repository documents consistent or explicitly cross-referenced. No software tests required. |
 | IP-01 | **[Accepted](docs/validation/IP-01.md)** · Create native iOS 26 SwiftUI project, minimal event logging, injectable time and basic isolated simulation. | Build in compatible Xcode; record toolchain/device; launch on simulator and owner device; one deterministic synthetic event advances virtual time without touching personal history. No full UI or speculative service implementations. |
-| IP-02 | Prototype Shortcuts sleep triggers and App Intents (F1). | On actual device record Wind Down, Bedtime and Wake Up or supported alternatives; verify automatic execution, available timing context, schedule changes and persistence; record missing/late events and supported states. No second recurring schedule. |
+| IP-02 | **[Conditionally accepted](docs/validation/IP-02.md)** · Prototype Shortcuts sleep triggers and App Intents (F1). | On actual device record Wind Down, Bedtime and Wake Up or supported alternatives; verify automatic execution, available timing context, schedule changes and persistence; record missing/late events and supported states. No second recurring schedule. |
 | IP-03 | Prototype wireless/wired charging events and UIKit battery snapshots (F2). | Owner's wireless pad supports automatic connect/disconnect in documented conditions; compare wired; record full/charge-limit ambiguity, power loss and lifecycle limitations; no physical location claim. |
 | IP-04 | Prototype notification scheduling, delivery and cancellation (F3). | Observe real-device reminders and cancellation after parking and overrides, including locked-device/Focus behavior; identify timing races, denied permission and overnight cutoff limits; demonstrate a compressed scenario. |
 
@@ -116,7 +116,9 @@ ADR-001–023 remain governed by accepted baseline documents. Gate mechanics, ex
 
 ## 10. Current status and next action
 
-The product owner accepted IP-01 — Application Foundation on December 13, 2026. All seven acceptance criteria are satisfied. See the [validation record](docs/validation/IP-01.md). IP-02 requires separate owner authorization.
+The product owner accepted IP-01 — Application Foundation on December 13, 2026. All seven acceptance criteria are satisfied. See the [validation record](docs/validation/IP-01.md).
+
+The product owner conditionally accepted [IP-02 — Apple Sleep Lifecycle Integration](docs/validation/IP-02.md) on December 14, 2026. All seven manual physical-device checks passed. Locked-device automatic execution, genuine Apple Sleep lifecycle events and an Apple Health schedule adjustment are deferred to integrated application validation and remain unverified. G1 remains open. IP-03 requires separate owner authorization.
 
 ## Revision history
 

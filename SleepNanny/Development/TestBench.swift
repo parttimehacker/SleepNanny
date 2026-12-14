@@ -13,8 +13,8 @@ struct Simulation {
     var clock = VirtualClock()
     private(set) var log = EventLog()
 
-    mutating func emit() {
-        log.record(.marker, source: .synthetic, clock: clock)
+    mutating func emit(_ kind: DiagnosticEvent.Kind = .marker) {
+        log.record(kind, source: .synthetic, clock: clock)
     }
 
     mutating func reset() {
@@ -31,6 +31,9 @@ struct TestBench: View {
                 Text(simulation.clock.now.ISO8601Format()).monospacedDigit()
                 Button("Advance 1 minute") { simulation.clock.advanceMinute() }
                 Button("Emit synthetic event") { simulation.emit() }
+                ForEach([DiagnosticEvent.Kind.windDown, .bedtime, .wakeUp], id: \.self) { kind in
+                    Button("Emit synthetic \(kind.rawValue)") { simulation.emit(kind) }
+                }
                 Button("Reset simulation", role: .destructive) { simulation.reset() }
             }
             Section("Diagnostic log") {

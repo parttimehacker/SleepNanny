@@ -9,7 +9,53 @@ struct VirtualClock: EventClock {
     }
 }
 
+struct RecordingReminders: ReminderService {
+    enum State: Equatable {
+        case idle, pending(Date), canceled, due
+    }
+
+    private(set) var state = State.idle
+
+    mutating func schedule(at date: Date) {
+        state = .pending(date)
+    }
+
+    mutating func cancel() {
+        if case .pending = state { state = .canceled }
+    }
+
+    mutating func advance(to date: Date) -> Bool {
+        guard case let .pending(target) = state, date >= target else { return false }
+        state = .due
+        return true
+    }
+}
+
 struct Simulation {
+    enum Cancellation { case manual, parking, override }
+
+    private(set) var reminders = RecordingReminders()
+
+    mutating func scheduleReminder() {
+        reminders.schedule(at: clock.now.addingTimeInterval(60))
+        emit(.scheduled)
+    }
+
+    mutating func advanceMinute() {
+        clock.advanceMinute()
+        if reminders.advance(to: clock.now) { emit(.simulatedDue) }
+    }
+
+    mutating func cancelReminder(_ reason: Cancellation) {
+        guard case .pending = reminders.state else { return }
+        reminders.cancel()
+        switch reason {
+        case .manual: emit(.cancellation)
+        case .parking: emit(.parked)
+        case .override: emit(.overridden)
+        }
+    }
+
     var clock = VirtualClock()
     private(set) var log = EventLog()
 
@@ -38,12 +84,26 @@ struct TestBench: View {
         List {
             Section("Simulation · Virtual time (UTC)") {
                 Text(simulation.clock.now.ISO8601Format()).monospacedDigit()
-                Button("Advance 1 minute") { simulation.clock.advanceMinute() }
+                Button("Advance 1 minute") { simulation.advanceMinute() }
                 Button("Emit synthetic event") { simulation.emit() }
                 ForEach([DiagnosticEvent.Kind.windDown, .bedtime, .wakeUp], id: \.self) { kind in
                     Button("Emit synthetic \(kind.rawValue)") { simulation.emit(kind) }
                 }
                 Button("Reset simulation", role: .destructive) { simulation.reset() }
+            }
+            Section("Simulated reminder · No device notifications") {
+                switch simulation.reminders.state {
+                case .idle: Text("No reminder")
+                case let .pending(date): Text("Pending until \(date.ISO8601Format())")
+                case .canceled: Text("Canceled")
+                case .due: Text("Simulated reminder due")
+                }
+                Button("Schedule in 1 virtual minute") { simulation.scheduleReminder() }
+                if case .pending = simulation.reminders.state {
+                    Button("Cancel simulated reminder") { simulation.cancelReminder(.manual) }
+                    Button("Simulate parking") { simulation.cancelReminder(.parking) }
+                    Button("Simulate override") { simulation.cancelReminder(.override) }
+                }
             }
             Section("Synthetic power") {
                 Picker("State", selection: $simulation.powerState) {

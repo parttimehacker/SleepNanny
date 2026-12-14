@@ -6,10 +6,13 @@ struct SleepNannyApp: App {
     @State private var events: [DiagnosticEvent] = []
     @State private var readFailed = false
 
+    private let reminders = LocalReminders()
+
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 List {
+                    ReminderExperiment(service: reminders)
                     PowerStatus()
                     #if DEBUG
                     NavigationLink("Test Bench") { TestBench() }

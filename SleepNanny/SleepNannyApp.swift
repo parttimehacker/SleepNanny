@@ -10,7 +10,7 @@ struct SleepNannyApp: App {
         WindowGroup {
             NavigationStack {
                 List {
-                    Text("Sleep lifecycle · In development")
+                    PowerStatus()
                     #if DEBUG
                     NavigationLink("Test Bench") { TestBench() }
                     #endif

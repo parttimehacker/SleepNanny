@@ -17,6 +17,15 @@ struct Simulation {
         log.record(kind, source: .synthetic, clock: clock)
     }
 
+    var powerState = PowerReading.State.unknown
+    var levelKnown = false
+    var level = 50
+
+    mutating func emitPower() {
+        let power = PowerReading(state: powerState, percentage: levelKnown ? level : nil)
+        log.record(.powerSample, source: .synthetic, clock: clock, power: power)
+    }
+
     mutating func reset() {
         self = Simulation()
     }
@@ -36,6 +45,16 @@ struct TestBench: View {
                 }
                 Button("Reset simulation", role: .destructive) { simulation.reset() }
             }
+            Section("Synthetic power") {
+                Picker("State", selection: $simulation.powerState) {
+                    ForEach(PowerReading.State.allCases, id: \.self) { Text($0.rawValue) }
+                }
+                Toggle("Known battery level", isOn: $simulation.levelKnown)
+                if simulation.levelKnown {
+                    Stepper("Battery: \(simulation.level)%", value: $simulation.level, in: 0...100)
+                }
+                Button("Record synthetic power") { simulation.emitPower() }
+            }
             Section("Diagnostic log") {
                 if simulation.log.events.isEmpty {
                     Text("No events").foregroundStyle(.secondary)
@@ -43,6 +62,7 @@ struct TestBench: View {
                 ForEach(simulation.log.events.reversed()) { event in
                     VStack(alignment: .leading) {
                         Text("\(event.source.rawValue) · \(event.kind.rawValue)")
+                        if let power = event.power { Text(power.summary) }
                         Text(event.timestamp.ISO8601Format()).monospacedDigit()
                     }
                 }

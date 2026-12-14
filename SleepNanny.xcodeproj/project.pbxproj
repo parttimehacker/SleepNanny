@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		24B3B09135304484ADA3457B /* SleepNannyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */; };
+		AA0000000000000000000001 /* LifecycleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* LifecycleStore.swift */; };
+		AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */; };
 		4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E774AF080FDF4E8EB02F3E /* EventLog.swift */; };
 		607232C838169416A89B7F59 /* SimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED30715F9C117C6F964FC36 /* SimulationTests.swift */; };
 		BFC0C695B02C856527A849BD /* TestBench.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6278049D67553690ACC69110 /* TestBench.swift */; };
@@ -25,6 +27,8 @@
 
 /* Begin PBXFileReference section */
 		41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepNannyApp.swift; sourceTree = "<group>"; };
+		BB0000000000000000000001 /* LifecycleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifecycleStore.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSleepLifecycleEvent.swift; sourceTree = "<group>"; };
 		49E774AF080FDF4E8EB02F3E /* EventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLog.swift; sourceTree = "<group>"; };
 		4ED30715F9C117C6F964FC36 /* SimulationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationTests.swift; sourceTree = "<group>"; };
 		6278049D67553690ACC69110 /* TestBench.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestBench.swift; sourceTree = "<group>"; };
@@ -79,6 +83,8 @@
 			isa = PBXGroup;
 			children = (
 				41559B8350BA57CDB33A14FD /* SleepNannyApp.swift */,
+				BB0000000000000000000001 /* LifecycleStore.swift */,
+				BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */,
 				27B03643AD79A02C1ABB7A61 /* Development */,
 				512BCAF511874DE727295BB8 /* Diagnostics */,
 			);
@@ -159,6 +165,8 @@
 			files = (
 				4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */,
 				24B3B09135304484ADA3457B /* SleepNannyApp.swift in Sources */,
+				AA0000000000000000000001 /* LifecycleStore.swift in Sources */,
+				AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */,
 				BFC0C695B02C856527A849BD /* TestBench.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -265,7 +273,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -287,7 +295,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -310,7 +318,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -372,7 +380,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

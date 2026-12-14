@@ -122,3 +122,33 @@ struct PowerTests {
         #expect(try LifecycleStore(configuration: lifecycle).events() == before)
     }
 }
+
+struct ReminderTests {
+    @Test func replacementAndDueAreIsolated() {
+        var simulation = Simulation()
+        let other = Simulation()
+        simulation.scheduleReminder()
+        simulation.scheduleReminder()
+        #expect(simulation.reminders.state == .pending(simulation.clock.now.addingTimeInterval(60)))
+        simulation.advanceMinute()
+        #expect(simulation.reminders.state == .due)
+        simulation.advanceMinute()
+        #expect(simulation.log.events.filter { $0.kind == .simulatedDue }.count == 1)
+        #expect(other.reminders.state == .idle)
+        #expect(other.log.events.isEmpty)
+        simulation.reset()
+        #expect(simulation.reminders.state == .idle)
+        #expect(simulation.log.events.isEmpty)
+    }
+
+    @Test func cancellationSuppressesDue() {
+        for reason in [Simulation.Cancellation.manual, .parking, .override] {
+            var simulation = Simulation()
+            simulation.scheduleReminder()
+            simulation.cancelReminder(reason)
+            simulation.advanceMinute()
+            #expect(simulation.reminders.state == .canceled)
+            #expect(!simulation.log.events.contains { $0.kind == .simulatedDue })
+        }
+    }
+}

@@ -11,6 +11,7 @@
 		AA0000000000000000000001 /* LifecycleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* LifecycleStore.swift */; };
 		AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */; };
 		AA0000000000000000000003 /* PowerStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* PowerStatus.swift */; };
+		AA0000000000000000000005 /* TestReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* TestReminders.swift */; };
 		AA0000000000000000000004 /* RecordChargerEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* RecordChargerEvent.swift */; };
 		4176BA9CB21DFEEC08CD14F5 /* EventLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E774AF080FDF4E8EB02F3E /* EventLog.swift */; };
 		607232C838169416A89B7F59 /* SimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED30715F9C117C6F964FC36 /* SimulationTests.swift */; };
@@ -32,6 +33,7 @@
 		BB0000000000000000000001 /* LifecycleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifecycleStore.swift; sourceTree = "<group>"; };
 		BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSleepLifecycleEvent.swift; sourceTree = "<group>"; };
 		BB0000000000000000000003 /* PowerStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerStatus.swift; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* TestReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestReminders.swift; sourceTree = "<group>"; };
 		BB0000000000000000000004 /* RecordChargerEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordChargerEvent.swift; sourceTree = "<group>"; };
 		49E774AF080FDF4E8EB02F3E /* EventLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLog.swift; sourceTree = "<group>"; };
 		4ED30715F9C117C6F964FC36 /* SimulationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationTests.swift; sourceTree = "<group>"; };
@@ -90,6 +92,7 @@
 				BB0000000000000000000001 /* LifecycleStore.swift */,
 				BB0000000000000000000002 /* RecordSleepLifecycleEvent.swift */,
 				BB0000000000000000000003 /* PowerStatus.swift */,
+				BB0000000000000000000005 /* TestReminders.swift */,
 				BB0000000000000000000004 /* RecordChargerEvent.swift */,
 				27B03643AD79A02C1ABB7A61 /* Development */,
 				512BCAF511874DE727295BB8 /* Diagnostics */,
@@ -174,6 +177,7 @@
 				AA0000000000000000000001 /* LifecycleStore.swift in Sources */,
 				AA0000000000000000000002 /* RecordSleepLifecycleEvent.swift in Sources */,
 				AA0000000000000000000003 /* PowerStatus.swift in Sources */,
+				AA0000000000000000000005 /* TestReminders.swift in Sources */,
 				AA0000000000000000000004 /* RecordChargerEvent.swift in Sources */,
 				BFC0C695B02C856527A849BD /* TestBench.swift in Sources */,
 			);

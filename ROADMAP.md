@@ -32,7 +32,7 @@ Codex may recommend a disposition but cannot approve it. A simulator pass is not
 | IP-01 | **[Accepted](docs/validation/IP-01.md)** · Create native iOS 26 SwiftUI project, minimal event logging, injectable time and basic isolated simulation. | Build in compatible Xcode; record toolchain/device; launch on simulator and owner device; one deterministic synthetic event advances virtual time without touching personal history. No full UI or speculative service implementations. |
 | IP-02 | **[Conditionally accepted](docs/validation/IP-02.md)** · Prototype Shortcuts sleep triggers and App Intents (F1). | On actual device record Wind Down, Bedtime and Wake Up or supported alternatives; verify automatic execution, available timing context, schedule changes and persistence; record missing/late events and supported states. No second recurring schedule. |
 | IP-03 | **[Conditionally accepted](docs/validation/IP-03.md)** · Prototype wireless/wired charging events and UIKit battery snapshots (F2). | Owner's wireless pad supports automatic connect/disconnect in documented conditions; compare wired; record full/charge-limit ambiguity, power loss and lifecycle limitations; no physical location claim. |
-| IP-04 | Prototype notification scheduling, delivery and cancellation (F3). | Observe real-device reminders and cancellation after parking and overrides, including locked-device/Focus behavior; identify timing races, denied permission and overnight cutoff limits; demonstrate a compressed scenario. |
+| IP-04 | **[Conditionally accepted](docs/validation/IP-04.md)** · Prototype notification scheduling, delivery and cancellation (F3). | Observe real-device reminders and cancellation after parking and overrides, including locked-device/Focus behavior; identify timing races, denied permission and overnight cutoff limits; demonstrate a compressed scenario. |
 
 ### Gate G1 — Platform viability (after IP-04)
 
@@ -120,7 +120,9 @@ The product owner accepted IP-01 — Application Foundation on December 13, 2026
 
 The product owner conditionally accepted [IP-02 — Apple Sleep Lifecycle Integration](docs/validation/IP-02.md) on December 14, 2026. All seven manual physical-device checks passed. Locked-device automatic execution, genuine Apple Sleep lifecycle events and an Apple Health schedule adjustment are deferred to integrated application validation and remain unverified.
 
-The product owner conditionally accepted [IP-03 — Wireless Charging Detection](docs/validation/IP-03.md) on December 14, 2026. Six physical iPhone checks passed, including wireless pad connection and removal. Physical Shortcuts invocation, charger receipt persistence, locked automatic charger events, wired comparison and extended charging conditions remain unverified and deferred to integrated application validation. G1 remains open. IP-04 requires separate owner authorization.
+The product owner conditionally accepted [IP-03 — Wireless Charging Detection](docs/validation/IP-03.md) on December 14, 2026. Six physical iPhone checks passed, including wireless pad connection and removal. Physical Shortcuts invocation, charger receipt persistence, locked automatic charger events, wired comparison and extended charging conditions remain unverified and deferred to integrated application validation.
+
+The product owner conditionally accepted [IP-04 — Notification Feasibility](docs/validation/IP-04.md) on December 14, 2026. All six reported iPhone checks passed. Focus behavior, authorization edge cases, overnight cutoff and integrated notification suppression after parking or overrides remain unverified and deferred to integrated application validation. All IP-02 and IP-03 deferrals remain open. G1 remains open. IP-05 requires separate owner authorization.
 
 ## Revision history
 
